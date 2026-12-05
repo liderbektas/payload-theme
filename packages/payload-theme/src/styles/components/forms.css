@@ -9,9 +9,12 @@
  * logic.
  * ==================================================================== */
 @layer payload {
-  /* ---- text-like inputs + textarea ---- */
+  /* ---- text-like inputs + textarea, and the list filter's value inputs
+   * (text, number, date), which aren't inside a .field-type ---- */
   .field-type input:not([type='checkbox']):not(.section-title__input),
-  .field-type textarea {
+  .field-type textarea,
+  .condition__value :is(.condition-value-text, .condition-value-number),
+  .condition__value .react-datepicker__input-container input {
     border: 1px solid var(--pt-input-border);
     border-radius: var(--pt-radius-ctl);
     box-shadow: var(--pt-shadow-xs);
@@ -23,7 +26,9 @@
   .field-type input:not([type='checkbox']):not(.section-title__input):focus,
   .field-type input:not([type='checkbox']):not(.section-title__input):focus-visible,
   .field-type textarea:focus,
-  .field-type textarea:focus-visible {
+  .field-type textarea:focus-visible,
+  .condition__value :is(.condition-value-text, .condition-value-number):focus,
+  .condition__value .react-datepicker__input-container input:focus {
     outline: none;
     background: var(--theme-input-bg);
     border: 1px solid var(--pt-accent);
