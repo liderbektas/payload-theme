@@ -4,6 +4,8 @@ import { toast, useConfig, useTranslation } from '@payloadcms/ui'
 import { useRouter } from 'next/navigation.js'
 import React from 'react'
 
+import { useListActionsReserve } from '../useListActionsReserve.js'
+
 const CELL_CLASS = 'pt-actions-cell'
 const ARM_TIMEOUT = 2600
 
@@ -30,6 +32,8 @@ export const ListQuickActions: React.FC<{ children?: React.ReactNode }> = ({ chi
   const { config } = useConfig()
   const { t } = useTranslation()
   const router = useRouter()
+  // the same single instance sizes the search bar beside the docked actions
+  useListActionsReserve()
 
   React.useEffect(() => {
     const apiBase = `${config.serverURL || ''}${config.routes.api}`
