@@ -23,10 +23,19 @@
    * The menu only exists in the DOM while it's open, so `:has(.rs__menu)`
    * lifts the clip ONLY while a select is open — corner clipping is preserved
    * at rest — and only for the card that actually contains the open menu.
-   * (The menu's own z-index lift lives with its styling in forms.css.) */
+   * (The menu's own z-index lift lives with its styling in forms.css.)
+   *
+   * Rich text editors render their slash menu, inline toolbar, link editor
+   * and block handles inside the card as well, positioned against the
+   * editor rather than the viewport, and a fixed toolbar can't stick inside
+   * a clipping ancestor. Those exist (or appear) without a stable marker to
+   * key on, so a card that holds an editor doesn't clip at all. */
   .collapsible:has(.rs__menu),
   .blocks-field__rows:has(.rs__menu),
-  .array-field__draggable-rows:has(.rs__menu) {
+  .array-field__draggable-rows:has(.rs__menu),
+  .collapsible:has(.rich-text-lexical),
+  .blocks-field__rows:has(.rich-text-lexical),
+  .array-field__draggable-rows:has(.rich-text-lexical) {
     overflow: visible;
   }
   .collapsible--style-default {
