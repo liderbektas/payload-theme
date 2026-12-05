@@ -161,6 +161,9 @@ export const payloadTheme =
       // resolves the user avatar server-side (gravatar, a user field, or
       // Payload's own `admin.avatar` component) for the sidebar/header blocks
       'payload-theme/rsc#AvatarProvider',
+      // the --pt-* tokens and font stylesheet; a server component, because
+      // unauthenticated pages get a client config without admin.custom
+      'payload-theme/rsc#ThemeStyles',
       'payload-theme/client#ThemeProvider',
       // one global instance powers the row-hover edit/duplicate/delete cluster
       'payload-theme/client#ListQuickActions',

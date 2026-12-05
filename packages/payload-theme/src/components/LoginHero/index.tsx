@@ -8,19 +8,19 @@ import type { ResolvedThemeConfig } from '../../options.js'
 import { themeT } from '../../translations/types.js'
 
 /**
- * Login branding injected via `admin.components.beforeLogin`. Renders three
+ * Login branding injected via `admin.components.beforeLogin`. Renders two
  * things:
  *
- * 1. the `--pt-*` accent tokens as a <style> — a SERVER concern on purpose:
- *    Payload strips `admin.custom` from the client config on unauthenticated
- *    pages (`createUnauthenticatedClientConfig`), so the ThemeProvider can't
- *    inject them here. This component reads the theme straight off the live
- *    `payload` instance it receives as a beforeLogin server prop.
- * 2. the always-dark brand panel (`.pt-login-hero`) — glow + grid + copy,
+ * 1. the always-dark brand panel (`.pt-login-hero`) — glow + grid + copy,
  *    no logo.
- * 3. the logo, centered above the login form and sized by
+ * 2. the logo, centered above the login form and sized by
  *    `--pt-logo-height`: the user's own when a logo/icon option is
  *    configured, Payload's otherwise.
+ *
+ * A SERVER component: Payload strips `admin.custom` from the client config on
+ * unauthenticated pages (`createUnauthenticatedClientConfig`), so it reads the
+ * theme straight off the live `payload` instance it receives as a beforeLogin
+ * server prop. The `--pt-*` tokens come from `ThemeStyles`, on every page.
  *
  * The stylesheet switches the card to the split layout only when
  * `.pt-login-hero` exists, so forgot-password / reset keep the plain card.
@@ -41,12 +41,6 @@ export const LoginHero: React.FC<ServerProps> = ({ i18n, payload }) => {
 
   return (
     <React.Fragment>
-      {theme?.css ? (
-        <style data-payload-theme="accent-login" dangerouslySetInnerHTML={{ __html: theme.css }} />
-      ) : null}
-      {theme?.fontURL ? (
-        <link data-payload-theme="font-login" href={theme.fontURL} rel="stylesheet" />
-      ) : null}
       <div aria-hidden="true" className="pt-login-hero">
         <div className="pt-login-hero__glow" />
         <div className="pt-login-hero__grid" />
