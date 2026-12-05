@@ -103,6 +103,15 @@
     transform: translate(16px, -50%);
   }
 
+  /* read-only: the track colors above and the label color beat Payload's
+   * read-only styles, so fade the switch and grey the label like Payload does */
+  .field-type.checkbox .checkbox-input--read-only .checkbox-input__input {
+    opacity: 0.5;
+  }
+  .field-type.checkbox .checkbox-input--read-only label {
+    color: var(--theme-elevation-400);
+  }
+
   /* Payload paints the checkbox focus glow with a hard-coded, !important
    * box-shadow that reads --theme-success-400. Across cascade layers an
    * !important in the earlier `payload-default` layer beats our !important,
