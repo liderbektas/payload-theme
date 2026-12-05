@@ -170,6 +170,16 @@
     background-color: color-mix(in srgb, var(--pt-accent) 16%, transparent);
   }
 
+  /* the edit button in a single-value relationship shows a background on
+   * hover: give it the control radius, and room around the icon so a round
+   * background doesn't cut off its corners (the negative margin keeps the
+   * layout; Payload's margin-left is 5px) */
+  .relationship--single-value__drawer-toggler {
+    padding: 3px;
+    margin: -3px -3px -3px 2px;
+    border-radius: var(--pt-radius-ctl);
+  }
+
   /* multi-value chips -> quiet neutral badges */
   .rs__multi-value {
     border-radius: 999px;
