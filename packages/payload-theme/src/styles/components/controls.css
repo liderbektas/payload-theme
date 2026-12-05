@@ -26,12 +26,15 @@
     mask: var(--pt-ico) center / contain no-repeat;
   }
 
-  /* buttons: make the content row flex so the glyph sits beside the label */
+  /* buttons: make the content row flex so the glyph sits beside the label.
+   * Block-level flex, not inline-flex: an inline box sits on a line box
+   * with room for descenders below it, which made the buttons 3px taller
+   * and put the label 1.5px above the middle. */
   .list-create-new-doc__create-new-button .btn__content,
   .list-header__title-actions .btn[aria-label='Bulk Upload'] .btn__content,
   #action-save .btn__content,
   #action-save-draft .btn__content {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: 7px;
   }
