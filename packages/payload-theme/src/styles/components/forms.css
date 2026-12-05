@@ -153,8 +153,11 @@
   .rs__menu-list {
     padding: 4px;
   }
+  /* options follow the menu's corners: its radius minus the list's 4px
+   * padding, so the highlight is concentric with the menu at every radius
+   * setting (and with a custom `--pt-radius-card`) */
   .rs__option {
-    border-radius: var(--pt-radius-item);
+    border-radius: max(0px, calc(var(--pt-radius-card) - 4px));
     transition: background-color 0.1s ease;
   }
   .rs__option--is-focused {
