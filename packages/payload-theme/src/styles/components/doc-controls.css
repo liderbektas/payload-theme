@@ -50,6 +50,15 @@
     color: var(--theme-text);
   }
 
+  /* ---- Live Preview, Preview and the dots menu are plain buttons (not
+   * .btn--icon-only) that only show a background on hover; give that
+   * background the control radius like every other button ---- */
+  .live-preview-toggler,
+  .preview-btn,
+  .doc-controls__dots {
+    border-radius: var(--pt-radius-ctl);
+  }
+
   /* ---- locale switcher in the app header: restyle Payload's own
    * .localizer-button box (styling the popup trigger too created a broken
    * double chip) ---- */

@@ -168,6 +168,7 @@ export interface Post {
   publishedAt?: string | null;
   featured?: boolean | null;
   tags?: (number | Tag)[] | null;
+  author?: (number | null) | User;
   coverImage?: (number | null) | Media;
   seo?: {
     metaTitle?: string | null;
@@ -200,6 +201,39 @@ export interface Tag {
   color?: string | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users".
+ */
+export interface User {
+  id: number;
+  /**
+   * Shown in the theme's sidebar and header user menus (`avatar: { field: 'avatar' }`).
+   */
+  avatar?: (number | null) | Media;
+  /**
+   * Controls the access level of this user in the admin panel.
+   */
+  role: 'admin' | 'editor';
+  updatedAt: string;
+  createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
+  collection: 'users';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -416,39 +450,6 @@ export interface Project {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users".
- */
-export interface User {
-  id: number;
-  /**
-   * Shown in the theme's sidebar and header user menus (`avatar: { field: 'avatar' }`).
-   */
-  avatar?: (number | null) | Media;
-  /**
-   * Controls the access level of this user in the admin panel.
-   */
-  role: 'admin' | 'editor';
-  updatedAt: string;
-  createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  sessions?:
-    | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
-      }[]
-    | null;
-  password?: string | null;
-  collection: 'users';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -550,6 +551,7 @@ export interface PostsSelect<T extends boolean = true> {
   publishedAt?: T;
   featured?: T;
   tags?: T;
+  author?: T;
   coverImage?: T;
   seo?:
     | T
