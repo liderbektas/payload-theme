@@ -94,13 +94,14 @@
     display: none;
   }
 
-  /* checked: accent track + thumb slides across */
+  /* checked: accent track + thumb slides across, to the same 2px from the
+   * border it keeps when off: 34px track - 2 × 1px border - 2 × 2px - 14px thumb */
   .field-type.checkbox .checkbox-input--checked .checkbox-input__input {
     background: var(--pt-accent);
     border-color: var(--pt-accent);
   }
   .field-type.checkbox .checkbox-input--checked .checkbox-input__icon {
-    transform: translate(16px, -50%);
+    transform: translate(14px, -50%);
   }
 
   /* Payload paints the checkbox focus glow with a hard-coded, !important
