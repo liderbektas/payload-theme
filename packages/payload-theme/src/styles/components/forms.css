@@ -9,8 +9,12 @@
  * logic.
  * ==================================================================== */
 @layer payload {
-  /* ---- text-like inputs + textarea ---- */
-  .field-type input:not([type='checkbox']):not(.section-title__input),
+  /* ---- text-like inputs + textarea ----
+   * Not react-select's search input (`.rs__input`): it's a few pixels wide
+   * inside the select's control, which already wears the frame and the
+   * focus ring, so a frame of its own showed as a small box around the
+   * text cursor. */
+  .field-type input:not([type='checkbox']):not(.section-title__input):not(.rs__input),
   .field-type textarea {
     border: 1px solid var(--pt-input-border);
     border-radius: var(--pt-radius-ctl);
@@ -20,8 +24,8 @@
       box-shadow 0.12s ease;
   }
 
-  .field-type input:not([type='checkbox']):not(.section-title__input):focus,
-  .field-type input:not([type='checkbox']):not(.section-title__input):focus-visible,
+  .field-type input:not([type='checkbox']):not(.section-title__input):not(.rs__input):focus,
+  .field-type input:not([type='checkbox']):not(.section-title__input):not(.rs__input):focus-visible,
   .field-type textarea:focus,
   .field-type textarea:focus-visible {
     outline: none;
