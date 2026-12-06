@@ -127,4 +127,18 @@
   .drawer__blur-bg {
     background: rgb(0 0 0 / 0.4);
   }
+  /* Payload tints the page beside the drawer with its close button, which
+   * stops where the drawer starts, so the lighter blurred background showed
+   * in the rounded corners above. Keep the button (still clickable) but move
+   * its tint (elevation-800 at 10%, base-1000 at 25% in dark mode) onto the
+   * blurred background, which runs behind the corners too. */
+  .drawer__close {
+    background: transparent;
+  }
+  .drawer__blur-bg::after {
+    background: color-mix(in srgb, var(--theme-elevation-800) 10%, transparent);
+  }
+  html[data-theme='dark'] .drawer__blur-bg::after {
+    background: color-mix(in srgb, var(--color-base-1000) 25%, transparent);
+  }
 }
