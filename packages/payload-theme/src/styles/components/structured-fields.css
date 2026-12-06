@@ -369,4 +369,22 @@
     font-size: var(--pt-text-sm);
     font-weight: 500;
   }
+
+  /* the drawer's block search isn't a .search-filter__input: give it the
+   * input frame (border, control radius, xs shadow, focus ring) */
+  .block-search__input {
+    border: 1px solid var(--pt-input-border);
+    border-radius: var(--pt-radius-ctl);
+    box-shadow: var(--pt-shadow-xs);
+    transition:
+      border-color 0.12s ease,
+      box-shadow 0.12s ease;
+  }
+  .block-search__input:not(:disabled):hover {
+    box-shadow: var(--pt-shadow-xs);
+  }
+  .block-search__input:focus {
+    border-color: var(--pt-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--pt-accent-ring) 18%, transparent);
+  }
 }
