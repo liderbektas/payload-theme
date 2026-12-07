@@ -138,6 +138,15 @@
     border-color: var(--pt-accent);
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--pt-accent-ring) 18%, transparent);
   }
+  /* Payload draws the timezone select (next to a date field with a
+   * timezone, and in the Schedule Publish drawer) without a border or
+   * background, so it has no padding at its sides. With the border above,
+   * the text and the chevron touched it. Same background and padding as
+   * the other selects (Payload's base(0.6)). */
+  .timezone-picker-wrapper .timezone-picker .rs__control {
+    background: var(--theme-input-bg);
+    padding-inline: 12px;
+  }
 
   /* dropdown menu = shadcn popover */
   .rs__menu {
