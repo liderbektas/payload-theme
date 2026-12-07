@@ -134,6 +134,13 @@
       border-color 0.12s ease,
       box-shadow 0.12s ease;
   }
+  /* A multi select grows a row per line of chips. With `radius: 'full'`
+   * (999px) that turned it into an oval that cut into its chips. Half the
+   * control's height is still a pill on one line, and rounds the corners of
+   * a taller one. */
+  .rs__control:has(.rs__value-container--is-multi) {
+    border-radius: min(var(--pt-radius-ctl), calc(var(--pt-ctl-h, 40px) / 2));
+  }
   .rs__control--is-focused {
     border-color: var(--pt-accent);
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--pt-accent-ring) 18%, transparent);
