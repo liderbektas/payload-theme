@@ -30,6 +30,24 @@
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--pt-accent-ring) 18%, transparent);
   }
 
+  /* ---- date pickers outside a .field-type (the Schedule Publish drawer's
+   * time) look like the inputs above ---- */
+  .date-time-picker .react-datepicker__input-container input {
+    border: 1px solid var(--pt-input-border);
+    border-radius: var(--pt-radius-ctl);
+    box-shadow: var(--pt-shadow-xs);
+    transition:
+      border-color 0.12s ease,
+      box-shadow 0.12s ease;
+  }
+
+  .date-time-picker .react-datepicker__input-container input:focus {
+    outline: none;
+    background: var(--theme-input-bg);
+    border: 1px solid var(--pt-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--pt-accent-ring) 18%, transparent);
+  }
+
   /* ---- code / JSON fields: the Monaco box wears the input frame. Its
    * colors are Monaco's own, set unlayered — see overrides/unlayered.css */
   .field-type .code-editor {
