@@ -209,6 +209,14 @@
     background: var(--theme-elevation-150);
   }
 
+  /* ---- the edit and remove buttons in a relationship's chips show a
+   * background on hover; Payload leaves them square, which stuck out of the
+   * round chips. */
+  .relationship--multi-value-label__drawer-toggler,
+  .multi-value-remove {
+    border-radius: var(--pt-radius-ctl);
+  }
+
   /* ---- relationship "+" (add new related doc): a detached square chip
    * matching the 40px input height. */
   .relationship-add-new__add-button {
