@@ -107,6 +107,16 @@ export interface NavOptions {
   dockedMinWidth?: number
 }
 
+export interface BlockOptions {
+  /**
+   * Per-block-type icons in the rows of a blocks field, keyed by block slug.
+   * Values are lucide icon names in kebab-case (e.g. `'quote'`,
+   * `'calendar-days'`) — any icon from https://lucide.dev works. Unmapped
+   * blocks keep the built-in glyph for their slug, or the generic layers icon.
+   */
+  icons?: Record<string, string>
+}
+
 /** Grid width of one dashboard widget. @default 'half' */
 export type DashboardWidgetWidth = 'full' | 'half' | 'third'
 
@@ -215,6 +225,8 @@ export interface PayloadThemeOptions {
   avatar?: ThemeAvatarOption
   /** Sidebar navigation options. */
   nav?: NavOptions
+  /** Blocks field options. */
+  blocks?: BlockOptions
   /** Dashboard widget area (rendered below the built-in dashboard content). */
   dashboard?: DashboardOptions
   /** Copy shown on the login screen's brand panel. */
@@ -267,6 +279,10 @@ export interface ResolvedThemeConfig {
   nav: {
     /** Viewport width the docked sidebar starts at, or null for Payload's 1440px. */
     dockedMinWidth: null | number
+    icons: Record<string, string>
+  }
+  blocks: {
+    /** Block slug → lucide icon name, drawn in the block rows' headers. */
     icons: Record<string, string>
   }
   /** Unset fields fall back to the defaults at render time. */
@@ -529,6 +545,20 @@ export function resolveOptions(options: PayloadThemeOptions): {
     assert(typeof name === 'string', `nav.icons['${slug}'] must be a string lucide icon name.`)
   }
 
+  const blockIcons = options.blocks?.icons ?? {}
+  assert(
+    blockIcons && typeof blockIcons === 'object' && !Array.isArray(blockIcons),
+    'blocks.icons must be an object mapping block slugs to lucide icon names.',
+  )
+  for (const [slug, name] of Object.entries(blockIcons)) {
+    // the slug ends up in a CSS class selector (`.blocks-field__block-pill-<slug>`)
+    assert(
+      /^[\w-]+$/.test(slug),
+      `blocks.icons: '${slug}' isn't a block slug: use letters, digits, '-' and '_'.`,
+    )
+    assert(typeof name === 'string', `blocks.icons['${slug}'] must be a string lucide icon name.`)
+  }
+
   const dockedMinWidth = options.nav?.dockedMinWidth ?? null
   assert(
     dockedMinWidth === null ||
@@ -592,6 +622,7 @@ export function resolveOptions(options: PayloadThemeOptions): {
       logoLink,
       avatar,
       nav: { dockedMinWidth, icons },
+      blocks: { icons: blockIcons },
       login: { heading: loginHeading, tagline: loginTagline },
       fallbackIconName: DEFAULTS.fallbackIconName,
       iconNodes: {}, // filled by the plugin (async)

@@ -249,3 +249,29 @@ describe('resolveOptions — nav.dockedMinWidth', () => {
     },
   )
 })
+
+describe('resolveOptions — blocks.icons', () => {
+  it('resolves to an empty map when omitted', () => {
+    expect(resolveOptions({}).resolved.blocks.icons).toEqual({})
+  })
+
+  it('passes the slug → icon name map through', () => {
+    const icons = { 'call-to_action': 'megaphone', quote: 'quote' }
+    expect(resolveOptions({ blocks: { icons } }).resolved.blocks.icons).toEqual(icons)
+  })
+
+  it('rejects a slug that would break out of the CSS class selector', () => {
+    expect(() => resolveOptions({ blocks: { icons: { 'quote, body': 'quote' } } })).toThrow(
+      /blocks\.icons: 'quote, body' isn't a block slug/,
+    )
+  })
+
+  it('rejects a non-string icon name or a non-object map', () => {
+    expect(() => resolveOptions({ blocks: { icons: { quote: 1 as unknown as string } } })).toThrow(
+      /blocks\.icons\['quote'\] must be a string/,
+    )
+    expect(() =>
+      resolveOptions({ blocks: { icons: ['quote'] as unknown as Record<string, string> } }),
+    ).toThrow(/blocks\.icons must be an object/)
+  })
+})
