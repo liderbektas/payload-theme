@@ -175,6 +175,20 @@
     border-radius: 999px;
     background: var(--theme-elevation-100);
   }
+  /* A relationship full of chips in a narrow cell, where the control no
+   * longer wraps (form-grid.css): the select gives up the room beside its
+   * "+" instead of pushing it out of the field (as a flex item it was at
+   * least as wide as its widest chip), and the chips truncate their labels
+   * instead of squeezing their edit and remove buttons away. */
+  .relationship__wrap > .react-select-container,
+  .relationship--multi-value-label,
+  .relationship--multi-value-label__content {
+    min-width: 0;
+  }
+  .relationship--multi-value-label__drawer-toggler,
+  .multi-value-remove {
+    flex-shrink: 0;
+  }
 }
 
 /* ==================================================================== *
