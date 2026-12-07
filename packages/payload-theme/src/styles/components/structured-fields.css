@@ -70,6 +70,30 @@
   .array-field__draggable-rows .collapsible {
     border-radius: 0;
   }
+
+  /* An unclipped card (see above) no longer rounds what its rows paint: the
+   * row being edited's wash and the header's hover wash showed square
+   * corners outside the card's border. The first and last row take the
+   * list's inner radius, and a header follows its card's top corners, and
+   * its bottom ones while collapsed. */
+  .blocks-field__rows > :first-child > .collapsible,
+  .array-field__draggable-rows > :first-child > .collapsible {
+    border-top-left-radius: calc(var(--pt-radius-card) - 1px);
+    border-top-right-radius: calc(var(--pt-radius-card) - 1px);
+  }
+  .blocks-field__rows > :last-child > .collapsible,
+  .array-field__draggable-rows > :last-child > .collapsible {
+    border-bottom-left-radius: calc(var(--pt-radius-card) - 1px);
+    border-bottom-right-radius: calc(var(--pt-radius-card) - 1px);
+  }
+  .collapsible--style-default > .collapsible__toggle-wrap {
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
+  }
+  .collapsible--style-default.collapsible--collapsed > .collapsible__toggle-wrap {
+    border-bottom-left-radius: inherit;
+    border-bottom-right-radius: inherit;
+  }
   .blocks-field__rows .collapsible--style-default,
   .array-field__draggable-rows .collapsible--style-default,
   html[data-theme='dark'] .blocks-field__rows .collapsible--style-default,

@@ -45,4 +45,23 @@ test.describe('Structured fields', () => {
     })
     expect(hits).toEqual([true, true, true, true])
   })
+
+  // runs on the block added above, which doesn't clip because of its editor
+  test("an unclipped card's first row keeps its rounded corners", async () => {
+    await page.keyboard.press('Escape')
+    const list = page.locator('.blocks-field__rows').first()
+    const row = list.locator('> :first-child > .collapsible')
+    const header = row.locator('> .collapsible__toggle-wrap')
+    await expect(list).toHaveCSS('overflow', 'visible')
+
+    // the list's inner radius: its own radius minus its border
+    const inner = await list.evaluate((el) => {
+      const style = getComputedStyle(el)
+      return `${parseFloat(style.borderTopLeftRadius) - parseFloat(style.borderTopWidth)}px`
+    })
+    expect(parseFloat(inner)).toBeGreaterThan(0)
+    // the row being edited is washed, the hovered header too
+    await expect(row).toHaveCSS('border-top-right-radius', inner)
+    await expect(header).toHaveCSS('border-top-right-radius', inner)
+  })
 })
