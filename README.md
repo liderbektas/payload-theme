@@ -148,7 +148,15 @@ Long edit forms get a sticky **"On this page" rail** pinned to the right edge of
 
 ### Blocks that read like a page outline
 
-Structured content stops looking like stock Payload. Block and array rows render as **one unified list** — hairline-divided entries with a muted row number, a **per-block-type icon**, the block title, and quiet ghost actions. The theme ships icons for common slugs (`content`, `cta`, `hero`); any project block opts in with one CSS custom property:
+Structured content stops looking like stock Payload. Block and array rows render as **one unified list** — hairline-divided entries with a muted row number, a **per-block-type icon**, the block title, and quiet ghost actions. The theme ships icons for common slugs (`content`, `cta`, `hero`); give any project block a [lucide](https://lucide.dev) icon by name with `blocks.icons`:
+
+```ts
+payloadTheme({
+  blocks: { icons: { gallery: 'images', quote: 'quote', faq: 'circle-question-mark' } },
+})
+```
+
+Or bring your own artwork with one CSS custom property:
 
 ```scss
 .blocks-field__block-pill-gallery {
@@ -293,6 +301,14 @@ payloadTheme({
     },
   },
 
+  // Block row icons per block slug — any icon name from lucide.dev.
+  blocks: {
+    icons: {
+      gallery: 'images',
+      quote: 'quote',
+    },
+  },
+
   // Your own React components below the built-in dashboard content.
   dashboard: {
     widgets: [
@@ -327,6 +343,7 @@ payloadTheme({
 | `login.tagline` | `string` | `'Sign in to manage your content.'` | Supporting line under the heading. |
 | `nav.icons` | `Record<slug, iconName>` | folder icon | Maps collections/globals to [lucide](https://lucide.dev) icons — sidebar, dashboard cards and palette. |
 | `nav.dockedMinWidth` | `number` (1025–1440) | — | Payload force-closes its nav at 1440px and below, and the theme shows it as a drawer there, so a 1440px laptop starts with no visible sidebar. Set this (e.g. `1280`) and from that width up to 1440px the sidebar is docked, open by default and collapsible with the header chip, as above 1440px. Below it the drawer stays. |
+| `blocks.icons` | `Record<blockSlug, iconName>` | built-in glyph or layers icon | Maps block types to [lucide](https://lucide.dev) icons in the rows of blocks fields. Unknown icon names keep the default. |
 | `dashboard.widgets` | `DashboardWidget[]` | `[]` | Custom components rendered below the built-in dashboard content. |
 | `cssVariables` | `Record<string, string>` | — | Escape hatch: override any raw `--pt-*` token directly. |
 

@@ -81,6 +81,14 @@ export default buildConfig({
           users: 'users',
         },
       },
+      // Block row icons for the playground's blocks that have no built-in glyph
+      blocks: {
+        icons: {
+          gallery: 'layout-grid',
+          quote: 'quote',
+          stats: 'chart-column',
+        },
+      },
       // dashboard: {
       //   widgets: [
       //     '/components/widgets/ContentSummaryWidget#ContentSummaryWidget',
