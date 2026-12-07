@@ -252,6 +252,7 @@ export interface CallToActionBlock {
   heading: string;
   label?: string | null;
   url?: string | null;
+  relatedPosts?: (number | Post)[] | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'cta';
@@ -591,6 +592,7 @@ export interface CallToActionBlockSelect<T extends boolean = true> {
   heading?: T;
   label?: T;
   url?: T;
+  relatedPosts?: T;
   id?: T;
   blockName?: T;
 }
