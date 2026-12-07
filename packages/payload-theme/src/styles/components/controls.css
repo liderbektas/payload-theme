@@ -233,6 +233,25 @@
     border-color: color-mix(in srgb, var(--pt-accent) 40%, var(--pt-input-border));
     color: var(--pt-accent);
   }
+  /* Its tooltip ("Add new Post") is centered on the button, which sits at
+   * the right edge of the field, so in a block or array row (clipped by
+   * structured-fields.css) its right half was cut off. It opens to the left
+   * instead: its right edge 16px past the button's center, the caret on it. */
+  .relationship-add-new__tooltip {
+    left: auto;
+    right: 50%;
+  }
+  .relationship-add-new__tooltip.tooltip--position-top {
+    transform: translate3d(16px, calc(var(--caret-size) * -1), 0);
+  }
+  .relationship-add-new__tooltip.tooltip--position-bottom {
+    transform: translate3d(16px, var(--caret-size), 0);
+  }
+  .relationship-add-new__tooltip::after {
+    left: auto;
+    right: 16px;
+    transform: translate3d(50%, 100%, 0);
+  }
 
   /* ---- array / blocks "add row" (Add Image, Add Layout, …): ONE standard
    * control — a full-width dashed "add card" bar that matches the row cards
