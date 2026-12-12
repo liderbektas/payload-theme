@@ -21,3 +21,15 @@ describe('payloadTheme — injected CSS', () => {
     expect(css).toContain('@media (min-width: 1280px) and (max-width: 1440px)')
   })
 })
+
+describe('payloadTheme — nav.collapsibleGroups', () => {
+  const providers = async (options: Parameters<typeof payloadTheme>[0]) =>
+    (await payloadTheme(options)({} as Config)).admin?.components?.providers ?? []
+
+  it('registers the folded-groups reader only when the option is on', async () => {
+    expect(await providers({})).not.toContain('payload-theme/rsc#NavGroupsProvider')
+    expect(await providers({ nav: { collapsibleGroups: true } })).toContain(
+      'payload-theme/rsc#NavGroupsProvider',
+    )
+  })
+})

@@ -104,6 +104,79 @@
     text-transform: none;
   }
 
+  /* ---- folding groups (nav.collapsibleGroups) ----
+   * The label becomes a full-width button with a chevron; the links sit in a
+   * one-row grid that animates 1fr → 0fr, so the fold needs no measured
+   * height. Without the option none of these classes are rendered. */
+  .pt-nav__group-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    /* the label's 16px/4px margin becomes 12px + 4px padding each way, so a
+     * taller hit target keeps the plain label's spacing */
+    margin: 12px 0 0;
+    padding-block: 4px;
+    border: 0;
+    border-radius: var(--pt-radius-item);
+    background: none;
+    font-family: inherit;
+    line-height: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  .pt-nav__group-toggle:hover {
+    color: var(--theme-elevation-800);
+  }
+  .pt-nav__group-toggle:focus-visible {
+    /* inset: the menu clips anything outside it sideways */
+    outline: 2px solid var(--pt-accent-ring);
+    outline-offset: -2px;
+  }
+  .pt-nav__group-chevron {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    transform: rotate(90deg);
+  }
+  .pt-nav__group--collapsed .pt-nav__group-chevron {
+    transform: rotate(0deg);
+  }
+  [dir='rtl'] .pt-nav__group--collapsed .pt-nav__group-chevron {
+    transform: rotate(180deg);
+  }
+  .pt-nav__group-items {
+    display: grid;
+    grid-template-rows: 1fr;
+  }
+  .pt-nav__group--collapsed .pt-nav__group-items {
+    grid-template-rows: 0fr;
+  }
+  .pt-nav__group-items-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-height: 0;
+    overflow: hidden;
+    /* room for the active pill's shadow and focus rings, which the fold's
+     * clip would cut; taken back by the margin so the spacing is unchanged */
+    padding-block: 3px;
+    margin-block: -3px;
+  }
+  .pt-nav__group--collapsed .pt-nav__group-items-inner {
+    padding-block: 0;
+    margin-block: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pt-nav__group-chevron {
+      transition: transform 0.15s ease;
+    }
+    .pt-nav__group-items {
+      transition: grid-template-rows 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+
   /* ---- links (shadcn sidebar-menu-button) ---- */
   .pt-nav__link {
     display: flex;

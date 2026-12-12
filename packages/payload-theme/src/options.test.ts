@@ -249,3 +249,28 @@ describe('resolveOptions — nav.dockedMinWidth', () => {
     },
   )
 })
+
+describe('resolveOptions — nav.collapsibleGroups', () => {
+  it('is off when omitted, so groups stay always open', () => {
+    expect(resolveOptions({}).resolved.nav.collapsibleGroups).toBe(false)
+    expect(
+      resolveOptions({ nav: { collapsibleGroups: false } }).resolved.nav.collapsibleGroups,
+    ).toBe(false)
+  })
+
+  it('starts groups open for true and closed for collapsed', () => {
+    expect(
+      resolveOptions({ nav: { collapsibleGroups: true } }).resolved.nav.collapsibleGroups,
+    ).toBe('open')
+    expect(
+      resolveOptions({ nav: { collapsibleGroups: 'collapsed' } }).resolved.nav.collapsibleGroups,
+    ).toBe('collapsed')
+  })
+
+  // 'open' is only the resolved form; the option itself takes true.
+  it.each(['open', 'closed', 1])('rejects the input %s', (collapsibleGroups) => {
+    expect(() =>
+      resolveOptions({ nav: { collapsibleGroups: collapsibleGroups as 'collapsed' } }),
+    ).toThrow(/nav\.collapsibleGroups must be true, false or 'collapsed'/)
+  })
+})

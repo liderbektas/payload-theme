@@ -165,6 +165,13 @@ export const payloadTheme =
       // one global instance powers the row-hover edit/duplicate/delete cluster
       'payload-theme/client#ListQuickActions',
     ]
+    // With nav.collapsibleGroups: reads which groups the user folded (their
+    // `nav` preference) on the server, so the sidebar's first paint already
+    // has them folded. Only registered when on, so setups without it need no
+    // new import-map entry.
+    if (resolved.nav.collapsibleGroups) {
+      components.providers.push('payload-theme/rsc#NavGroupsProvider')
+    }
     // Header right side: theme customizer (accent/radius/layout), light-dark
     // toggle and the compact user menu.
     components.actions = [...(components.actions ?? []), 'payload-theme/client#HeaderActions']

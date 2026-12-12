@@ -105,6 +105,15 @@ export interface NavOptions {
    * @default undefined — the drawer covers everything up to 1440px
    */
   dockedMinWidth?: number
+  /**
+   * Fold and unfold each sidebar group from its label, like Payload's own
+   * nav. `true`: groups start open; `'collapsed'`: they start closed. The
+   * group holding the current page always opens. Each user's choice is kept
+   * in their `nav` preference, the same one Payload's own nav uses, so it
+   * carries over between the stock and the themed panel.
+   * @default false — groups are always open, as before
+   */
+  collapsibleGroups?: 'collapsed' | boolean
 }
 
 /** Grid width of one dashboard widget. @default 'half' */
@@ -267,6 +276,8 @@ export interface ResolvedThemeConfig {
   nav: {
     /** Viewport width the docked sidebar starts at, or null for Payload's 1440px. */
     dockedMinWidth: null | number
+    /** Whether groups fold, and how they start: false keeps them always open. */
+    collapsibleGroups: 'collapsed' | 'open' | false
     icons: Record<string, string>
   }
   /** Unset fields fall back to the defaults at render time. */
@@ -538,6 +549,13 @@ export function resolveOptions(options: PayloadThemeOptions): {
     `nav.dockedMinWidth must be a whole number of pixels from ${DOCKED_MIN_WIDTH_FLOOR} to ${DRAWER_MAX_WIDTH}, got '${String(dockedMinWidth)}'. Tablets (1024px and below) always keep the drawer, and above ${DRAWER_MAX_WIDTH}px the sidebar is docked already.`,
   )
 
+  const collapsible = options.nav?.collapsibleGroups ?? false
+  assert(
+    collapsible === true || collapsible === false || collapsible === 'collapsed',
+    `nav.collapsibleGroups must be true, false or 'collapsed', got '${String(collapsible)}'.`,
+  )
+  const collapsibleGroups = collapsible === true ? 'open' : collapsible
+
   const logo = normalizeAsset(options.logo, 'logo')
   const icon = normalizeAsset(options.icon, 'icon')
   const logoLink = normalizeLogoLink(options.logoLink)
@@ -591,7 +609,7 @@ export function resolveOptions(options: PayloadThemeOptions): {
       icon,
       logoLink,
       avatar,
-      nav: { dockedMinWidth, icons },
+      nav: { collapsibleGroups, dockedMinWidth, icons },
       login: { heading: loginHeading, tagline: loginTagline },
       fallbackIconName: DEFAULTS.fallbackIconName,
       iconNodes: {}, // filled by the plugin (async)
