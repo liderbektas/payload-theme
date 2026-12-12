@@ -9,6 +9,7 @@ import {
   useConfig,
   useEntityVisibility,
   useNav,
+  usePreferences,
   useTranslation,
 } from '@payloadcms/ui'
 import { PayloadLogo } from '@payloadcms/ui/graphics/Logo'
@@ -27,6 +28,8 @@ import { ShortcutsModal } from '../ShortcutsModal/index.js'
 import { UserMenu } from '../UserMenu/index.js'
 import { resolveIconName } from '../navIcons.js'
 import { useDockedNav, useIsomorphicLayoutEffect } from '../useDockedNav.js'
+import { isCurrentHref, isNavGroupOpen, navGroupPreference, type NavGroupPrefs } from './groups.js'
+import { useNavGroupsSeed } from './GroupsContext.js'
 
 type NavItem = {
   href: string
@@ -52,7 +55,7 @@ const NavItemLink: React.FC<{ exact?: boolean; item: NavItem; pathname: string }
   // it to the route itself (used by Dashboard, whose href prefixes everything).
   const isActive = exact
     ? pathname === href || pathname === `${href}/`
-    : pathname.startsWith(href) && ['/', undefined].includes(pathname[href.length])
+    : isCurrentHref(href, pathname)
 
   const className = ['pt-nav__link', isActive && 'pt-nav__link--active'].filter(Boolean).join(' ')
 
@@ -82,6 +85,80 @@ const NavItemLink: React.FC<{ exact?: boolean; item: NavItem; pathname: string }
     <Link className={className} href={href} id={id} prefetch={false}>
       {content}
     </Link>
+  )
+}
+
+/** Groups folded or opened in this tab, per signed-in user. Module scope, like
+ * the scroll memory below: the Nav remounts on every navigation, and the
+ * user's last click must outlive that without waiting for the preference to
+ * load again. Keyed by user, so someone else signing in to the same tab
+ * starts from their own choices. Written only by a click, never on the server. */
+const groupChoices = new Map<string, NavGroupPrefs>()
+const NO_CHOICES: NavGroupPrefs = {}
+
+/**
+ * A sidebar group whose label folds and unfolds its links
+ * (`nav.collapsibleGroups`). Starts from the user's choice, else the
+ * configured state; the group holding the current page opens on arrival but
+ * can still be folded. Each click is saved to the user's `nav` preference,
+ * merged, exactly as Payload's own NavGroup does.
+ */
+const CollapsibleNavGroup: React.FC<{
+  children: React.ReactNode
+  holdsCurrentPage: boolean
+  label: string
+  seed: NavGroupPrefs | null
+  start: 'collapsed' | 'open'
+  userKey: string
+}> = ({ children, holdsCurrentPage, label, seed, start, userKey }) => {
+  const { setPreference } = usePreferences()
+  const id = React.useId()
+  const [open, setOpen] = React.useState(() =>
+    isNavGroupOpen({
+      choices: groupChoices.get(userKey) ?? NO_CHOICES,
+      holdsCurrentPage,
+      label,
+      seed,
+      start,
+    }),
+  )
+
+  const toggle = () => {
+    const next = !open
+    setOpen(next)
+    groupChoices.set(userKey, { ...groupChoices.get(userKey), [label]: { open: next } })
+    void setPreference('nav', navGroupPreference(label, next), true)
+  }
+
+  return (
+    <div
+      className={[
+        'pt-nav__group',
+        'pt-nav__group--collapsible',
+        !open && 'pt-nav__group--collapsed',
+      ]
+        .filter(Boolean)
+        .join(' ')}
+    >
+      <button
+        aria-controls={id}
+        aria-expanded={open}
+        className="pt-nav__group-label pt-nav__group-toggle"
+        onClick={toggle}
+        type="button"
+      >
+        <span className="pt-nav__group-name">{label}</span>
+        <Icon
+          aria-hidden="true"
+          className="pt-nav__group-chevron"
+          name="chevron-right"
+          strokeWidth={2}
+        />
+      </button>
+      <div className="pt-nav__group-items" id={id} inert={!open}>
+        <div className="pt-nav__group-items-inner">{children}</div>
+      </div>
+    </div>
   )
 }
 
@@ -160,13 +237,16 @@ export const Nav: React.FC = () => {
   const pathname = usePathname()
   const { config } = useConfig()
   const { i18n } = useTranslation()
-  const { permissions } = useAuth()
+  const { permissions, user } = useAuth()
   const { isEntityVisible } = useEntityVisibility()
   const { hydrated, navOpen, navRef, setNavOpen, shouldAnimate } = useNav()
   const menuRef = useNavScrollMemory()
+  const groupsSeed = useNavGroupsSeed()
+  const userKey = user ? `${String(user.collection)}:${String(user.id)}` : ''
 
   const theme = config.admin?.custom?.payloadTheme as ResolvedThemeConfig | undefined
   const dockedMinWidth = theme?.nav?.dockedMinWidth ?? null
+  const collapsibleGroups = theme?.nav?.collapsibleGroups ?? false
   useDockedNav(dockedMinWidth)
 
   // Close the mobile drawer when the command palette opens (from ⌘K OR the
@@ -323,14 +403,28 @@ export const Nav: React.FC = () => {
           <div className="pt-nav__group">
             <NavItemLink item={dashboardItem} exact pathname={pathname} />
           </div>
-          {visibleGroups.map((group) => (
-            <div className="pt-nav__group" key={group.label}>
-              <div className="pt-nav__group-label">{group.label}</div>
-              {group.entities.map((item) => (
-                <NavItemLink item={item} key={item.id} pathname={pathname} />
-              ))}
-            </div>
-          ))}
+          {visibleGroups.map((group) => {
+            const links = group.entities.map((item) => (
+              <NavItemLink item={item} key={item.id} pathname={pathname} />
+            ))
+            return collapsibleGroups ? (
+              <CollapsibleNavGroup
+                holdsCurrentPage={group.entities.some((item) => isCurrentHref(item.href, pathname))}
+                key={group.label}
+                label={group.label}
+                seed={groupsSeed}
+                start={collapsibleGroups}
+                userKey={userKey}
+              >
+                {links}
+              </CollapsibleNavGroup>
+            ) : (
+              <div className="pt-nav__group" key={group.label}>
+                <div className="pt-nav__group-label">{group.label}</div>
+                {links}
+              </div>
+            )
+          })}
         </nav>
         <div className="nav__controls pt-nav__controls">
           <UserMenu variant="sidebar" />

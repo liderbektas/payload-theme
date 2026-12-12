@@ -320,6 +320,7 @@ payloadTheme({
 | `login.heading` | `string` | `'Welcome back'` | Big heading on the login brand panel. |
 | `login.tagline` | `string` | `'Sign in to manage your content.'` | Supporting line under the heading. |
 | `nav.icons` | `Record<slug, iconName>` | folder icon | Maps collections/globals to [lucide](https://lucide.dev) icons — sidebar, dashboard cards and palette. |
+| `nav.collapsibleGroups` | `boolean \| 'collapsed'` | `false` | Fold and unfold each sidebar group from its label, as in Payload's own nav: `true` starts groups open, `'collapsed'` starts them closed. The group holding the current page always opens. Each user's choice is kept in their `nav` preference, shared with the stock panel, keyed by the group's label in their language. Adds a provider: run `payload generate:importmap` after turning it on. |
 | `dashboard.widgets` | `DashboardWidget[]` | `[]` | Custom components rendered below the built-in dashboard content. |
 | `cssVariables` | `Record<string, string>` | — | Escape hatch: override any raw `--pt-*` token directly. |
 
@@ -444,7 +445,7 @@ No component is forked and no file of yours is rewritten: the plugin adds keys t
 | --- | --- | --- |
 | `admin.components.Nav` | **replaces** | The grouped icon sidebar, ⌘K pill and user block. |
 | `admin.components.views.dashboard.Component` | **replaces** | The stat-card dashboard. |
-| `admin.components.providers` | adds 4 | `BootScript` (replays the header customizer's overrides before the first paint), `AvatarProvider` (resolves the user avatar server-side), `ThemeProvider` (injects the `--pt-*` tokens) and `ListQuickActions` (row-hover edit/delete). |
+| `admin.components.providers` | adds 4 (5 with `nav.collapsibleGroups`) | `BootScript` (replays the header customizer's overrides before the first paint), `AvatarProvider` (resolves the user avatar server-side), `ThemeProvider` (injects the `--pt-*` tokens) and `ListQuickActions` (row-hover edit/delete). With `nav.collapsibleGroups`, also `NavGroupsProvider` (reads the user's folded groups for the first paint). |
 | `admin.components.actions` | adds 1 | `HeaderActions` — customizer, light/dark toggle, user menu. |
 | `admin.components.beforeLogin` | adds 1 | `LoginHero` — the brand panel. The split login layout only applies when it renders. |
 | `admin.custom.payloadTheme` | adds 1 | The resolved theme config the client components read. |

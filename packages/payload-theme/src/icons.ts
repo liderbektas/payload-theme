@@ -20,6 +20,7 @@ export type { IconNode }
 export const THEME_UI_ICONS = [
   'ban',
   'check',
+  'chevron-right',
   'chevrons-up-down',
   'circle-user',
   'clipboard',
