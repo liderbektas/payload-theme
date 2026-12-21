@@ -8,6 +8,17 @@ All notable changes to `payload-theme` are documented here. The format follows
 
 ### Added
 
+- **`nav.collapsibleGroups`: fold sidebar groups.** Payload's own nav folds
+  each group from its label; the theme's sidebar showed every group open, so
+  a panel with many collections became one long scroll. Set
+  `nav: { collapsibleGroups: true }` (groups start open) or `'collapsed'`
+  (they start closed) and each group label becomes a button with a chevron.
+  The group holding the current page always opens. The choice is saved per
+  user in the same `nav` preference Payload's own nav uses, so it carries
+  over between the stock and the themed panel, and a small server provider
+  reads it so the first paint is already folded. Off by default: nothing
+  changes for existing setups. Turning it on adds that provider, so run
+  `payload generate:importmap` afterwards.
 - **`customizer` option** — `boolean`, default `true` (#20). `false` removes
   the live theme customizer from the header, so every user sees the look
   your config defines. Overrides a browser saved while the customizer was on
