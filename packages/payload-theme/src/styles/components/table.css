@@ -165,9 +165,12 @@
     border-bottom: 1px solid var(--theme-border-color);
   }
 
-  /* thin separators between rows */
+  /* thin separators between rows. Payload aligns cells to the top; the row
+   * actions cell (28px buttons) makes rows taller than a line of text, which
+   * left the checkbox and the text above the middle of the row. */
   .table tbody td {
     border-bottom: 1px solid var(--theme-elevation-100);
+    vertical-align: middle;
   }
 
   /* cell links: no underline (shadcn) — hover shifts to accent instead */

@@ -9,9 +9,16 @@
  * logic.
  * ==================================================================== */
 @layer payload {
-  /* ---- text-like inputs + textarea ---- */
-  .field-type input:not([type='checkbox']):not(.section-title__input),
-  .field-type textarea {
+  /* ---- text-like inputs + textarea, and the list filter's value inputs
+   * (text, number, date), which aren't inside a .field-type ----
+   * Not react-select's search input (`.rs__input`): it's a few pixels wide
+   * inside the select's control, which already wears the frame and the
+   * focus ring, so a frame of its own showed as a small box around the
+   * text cursor. */
+  .field-type input:not([type='checkbox']):not(.section-title__input):not(.rs__input),
+  .field-type textarea,
+  .condition__value :is(.condition-value-text, .condition-value-number),
+  .condition__value .react-datepicker__input-container input {
     border: 1px solid var(--pt-input-border);
     border-radius: var(--pt-radius-ctl);
     box-shadow: var(--pt-shadow-xs);
@@ -20,10 +27,12 @@
       box-shadow 0.12s ease;
   }
 
-  .field-type input:not([type='checkbox']):not(.section-title__input):focus,
-  .field-type input:not([type='checkbox']):not(.section-title__input):focus-visible,
+  .field-type input:not([type='checkbox']):not(.section-title__input):not(.rs__input):focus,
+  .field-type input:not([type='checkbox']):not(.section-title__input):not(.rs__input):focus-visible,
   .field-type textarea:focus,
-  .field-type textarea:focus-visible {
+  .field-type textarea:focus-visible,
+  .condition__value :is(.condition-value-text, .condition-value-number):focus,
+  .condition__value .react-datepicker__input-container input:focus {
     outline: none;
     background: var(--theme-input-bg);
     border: 1px solid var(--pt-accent);
@@ -94,13 +103,23 @@
     display: none;
   }
 
-  /* checked: accent track + thumb slides across */
+  /* checked: accent track + thumb slides across, to the same 2px from the
+   * border it keeps when off: 34px track - 2 × 1px border - 2 × 2px - 14px thumb */
   .field-type.checkbox .checkbox-input--checked .checkbox-input__input {
     background: var(--pt-accent);
     border-color: var(--pt-accent);
   }
   .field-type.checkbox .checkbox-input--checked .checkbox-input__icon {
-    transform: translate(16px, -50%);
+    transform: translate(14px, -50%);
+  }
+
+  /* read-only: the track colors above and the label color beat Payload's
+   * read-only styles, so fade the switch and grey the label like Payload does */
+  .field-type.checkbox .checkbox-input--read-only .checkbox-input__input {
+    opacity: 0.5;
+  }
+  .field-type.checkbox .checkbox-input--read-only label {
+    color: var(--theme-elevation-400);
   }
 
   /* Payload paints the checkbox focus glow with a hard-coded, !important
@@ -153,8 +172,11 @@
   .rs__menu-list {
     padding: 4px;
   }
+  /* options follow the menu's corners: its radius minus the list's 4px
+   * padding, so the highlight is concentric with the menu at every radius
+   * setting (and with a custom `--pt-radius-card`) */
   .rs__option {
-    border-radius: var(--pt-radius-item);
+    border-radius: max(0px, calc(var(--pt-radius-card) - 4px));
     transition: background-color 0.1s ease;
   }
   .rs__option--is-focused {
@@ -168,6 +190,16 @@
   }
   .rs__option--is-selected.rs__option--is-focused {
     background-color: color-mix(in srgb, var(--pt-accent) 16%, transparent);
+  }
+
+  /* the edit button in a single-value relationship shows a background on
+   * hover: give it the control radius, and room around the icon so a round
+   * background doesn't cut off its corners (the negative margin keeps the
+   * layout; Payload's margin-left is 5px) */
+  .relationship--single-value__drawer-toggler {
+    padding: 3px;
+    margin: -3px -3px -3px 2px;
+    border-radius: var(--pt-radius-ctl);
   }
 
   /* multi-value chips -> quiet neutral badges */
