@@ -445,6 +445,10 @@ export interface Project {
    * Ongoing monthly engagement.
    */
   retainer?: boolean | null;
+  /**
+   * Set from the launch date.
+   */
+  launched?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -703,6 +707,7 @@ export interface ProjectsSelect<T extends boolean = true> {
   relatedPosts?: T;
   stage?: T;
   retainer?: T;
+  launched?: T;
   updatedAt?: T;
   createdAt?: T;
 }
