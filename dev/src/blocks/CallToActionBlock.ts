@@ -21,5 +21,14 @@ export const CallToActionBlock: Block = {
       name: 'url',
       type: 'text',
     },
+    {
+      name: 'relatedPosts',
+      type: 'relationship',
+      relationTo: 'posts',
+      hasMany: true,
+      admin: {
+        width: '50%',
+      },
+    },
   ],
 }
