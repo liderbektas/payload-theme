@@ -6,6 +6,8 @@ All notable changes to `payload-theme` are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.12.0] — 2026-12-21
+
 ### Added
 
 - **`nav.collapsibleGroups`: fold sidebar groups.** Payload's own nav folds
