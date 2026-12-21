@@ -172,3 +172,12 @@ html[data-theme='dark'] .no-results.no-results {
     flex-wrap: nowrap;
   }
 }
+
+/* UNLAYERED on purpose: react-select clips its value container with emotion
+ * (a `.css-…` class with `overflow: hidden`), which beats Payload's
+ * layered `overflow: visible` for it. In a multi select that cut off the
+ * tooltips of a chip's edit and remove buttons at the container's edge.
+ * The chips truncate their own labels, so nothing else spills out. */
+.value-container .rs__value-container--is-multi {
+  overflow: visible;
+}

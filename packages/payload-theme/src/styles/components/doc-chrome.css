@@ -21,8 +21,9 @@
   .popup__caret {
     display: none; /* floating menu, no caret (shadcn) */
   }
+  /* items follow the menu's corners: its radius minus its 5px padding */
   .popup-button-list__button {
-    border-radius: var(--pt-radius-item);
+    border-radius: max(0px, calc(var(--pt-radius-card) - 5px));
     padding: 7px 10px;
     color: var(--theme-text);
     text-decoration: none;

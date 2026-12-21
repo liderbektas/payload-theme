@@ -28,6 +28,11 @@ describe('payload-theme plugin', () => {
     expect(providers).toContain('payload-theme/rsc#AvatarProvider')
   })
 
+  it('registers the server-side ThemeStyles so logged-out pages get the theme too', () => {
+    const providers = (payload.config.admin?.components?.providers ?? []) as string[]
+    expect(providers).toContain('payload-theme/rsc#ThemeStyles')
+  })
+
   it('registers the boot script as a server provider ahead of the ThemeProvider', () => {
     const providers = (payload.config.admin?.components?.providers ?? []) as string[]
     const boot = providers.indexOf('payload-theme/rsc#BootScript')

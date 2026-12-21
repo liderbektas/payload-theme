@@ -186,5 +186,22 @@ export const Projects: CollectionConfig = {
         description: 'Ongoing monthly engagement.',
       },
     },
+    {
+      // a read-only toggle, derived from the launch date
+      name: 'launched',
+      type: 'checkbox',
+      virtual: true,
+      admin: {
+        position: 'sidebar',
+        readOnly: true,
+        description: 'Set from the launch date.',
+      },
+      hooks: {
+        afterRead: [
+          ({ siblingData }) =>
+            Boolean(siblingData?.launchDate && new Date(siblingData.launchDate) <= new Date()),
+        ],
+      },
+    },
   ],
 }

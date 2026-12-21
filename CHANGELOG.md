@@ -19,7 +19,10 @@ All notable changes to `payload-theme` are documented here. The format follows
   reads it so the first paint is already folded. Off by default: nothing
   changes for existing setups. Turning it on adds that provider, so run
   `payload generate:importmap` afterwards.
-
+- **`customizer` option** — `boolean`, default `true` (#20). `false` removes
+  the live theme customizer from the header, so every user sees the look
+  your config defines. Overrides a browser saved while the customizer was on
+  are no longer applied, so nobody is left with a look they can't reset.
 - **`nav.dockedMinWidth`: dock the sidebar on laptop widths.** Payload
   force-closes its nav at 1440px and below (its hard-coded `l` breakpoint)
   and the theme turned that range into an overlay drawer, so a 1440px laptop

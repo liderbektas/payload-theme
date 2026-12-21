@@ -119,6 +119,8 @@ The palette button opens a panel where anyone can restyle the panel at runtime �
 
 Everything persists in the browser; **Reset** returns to your config — and **Copy config** turns whatever is on screen into a ready-to-paste `payloadTheme({ ... })` snippet, so the customizer doubles as your config generator.
 
+Settled on a look and don't want every user restyling the panel? Bake it into your config and set `customizer: false` to remove the button.
+
 <img alt="Theme customizer" src="https://raw.githubusercontent.com/liderbektas/payload-theme/main/docs/customizer.png" width="100%">
 
 ### It speaks your panel's language
@@ -148,7 +150,15 @@ Long edit forms get a sticky **"On this page" rail** pinned to the right edge of
 
 ### Blocks that read like a page outline
 
-Structured content stops looking like stock Payload. Block and array rows render as **one unified list** — hairline-divided entries with a muted row number, a **per-block-type icon**, the block title, and quiet ghost actions. The theme ships icons for common slugs (`content`, `cta`, `hero`); any project block opts in with one CSS custom property:
+Structured content stops looking like stock Payload. Block and array rows render as **one unified list** — hairline-divided entries with a muted row number, a **per-block-type icon**, the block title, and quiet ghost actions. The theme ships icons for common slugs (`content`, `cta`, `hero`); give any project block a [lucide](https://lucide.dev) icon by name with `blocks.icons`:
+
+```ts
+payloadTheme({
+  blocks: { icons: { gallery: 'images', quote: 'quote', faq: 'circle-question-mark' } },
+})
+```
+
+Or bring your own artwork with one CSS custom property:
 
 ```scss
 .blocks-field__block-pill-gallery {
@@ -255,6 +265,9 @@ payloadTheme({
   // Dark mode depth: 'deep' (near-black) | 'dim' (one rung softer).
   darkMode: 'dim',
 
+  // Show the live theme customizer in the header (default: true).
+  customizer: true,
+
   // Your logo — top of the sidebar AND above the login form.
   // A URL, or { light, dark } to swap artwork per color scheme.
   logo: { light: '/logo.svg', dark: '/logo-dark.svg' },
@@ -293,6 +306,14 @@ payloadTheme({
     },
   },
 
+  // Block row icons per block slug — any icon name from lucide.dev.
+  blocks: {
+    icons: {
+      gallery: 'images',
+      quote: 'quote',
+    },
+  },
+
   // Your own React components below the built-in dashboard content.
   dashboard: {
     widgets: [
@@ -318,6 +339,7 @@ payloadTheme({
 | `density` | `'comfortable' \| 'compact'` | `'comfortable'` | `compact` tightens input and button heights, table rows, the form grid and view padding. |
 | `frame` | `'inset' \| 'flat'` | `'inset'` | `inset` floats the content in a rounded, bordered card; `flat` runs it edge to edge with one divider against the sidebar. |
 | `darkMode` | `'deep' \| 'dim'` | `'deep'` | Dark-mode depth: `deep` puts the content on near-black, `dim` lifts every surface one rung. |
+| `customizer` | `boolean` | `true` | Shows the live theme customizer in the header. `false` removes it and stops applying overrides users saved earlier. |
 | `logo` | `string \| { light, dark }` | Payload logo | Image URL(s) shown at the top of the sidebar and above the login form. |
 | `logoHeight` | `number \| string` | `26` | Rendered logo height — a number is px, a string is any CSS length. |
 | `logoLink` | `{ href, label }` | — | Where the sidebar logo links, and that link's accessible name. Omit to link to the admin dashboard. |
@@ -328,6 +350,7 @@ payloadTheme({
 | `nav.icons` | `Record<slug, iconName>` | folder icon | Maps collections/globals to [lucide](https://lucide.dev) icons — sidebar, dashboard cards and palette. |
 | `nav.dockedMinWidth` | `number` (1025–1440) | — | Payload force-closes its nav at 1440px and below, and the theme shows it as a drawer there, so a 1440px laptop starts with no visible sidebar. Set this (e.g. `1280`) and from that width up to 1440px the sidebar is docked, open by default and collapsible with the header chip, as above 1440px. Below it the drawer stays. |
 | `nav.collapsibleGroups` | `boolean \| 'collapsed'` | `false` | Fold and unfold each sidebar group from its label, as in Payload's own nav: `true` starts groups open, `'collapsed'` starts them closed. The group holding the current page always opens. Each user's choice is kept in their `nav` preference, shared with the stock panel, keyed by the group's label in their language. Adds a provider: run `payload generate:importmap` after turning it on. |
+| `blocks.icons` | `Record<blockSlug, iconName>` | built-in glyph or layers icon | Maps block types to [lucide](https://lucide.dev) icons in the rows of blocks fields. Unknown icon names keep the default. |
 | `dashboard.widgets` | `DashboardWidget[]` | `[]` | Custom components rendered below the built-in dashboard content. |
 | `cssVariables` | `Record<string, string>` | — | Escape hatch: override any raw `--pt-*` token directly. |
 
@@ -452,8 +475,8 @@ No component is forked and no file of yours is rewritten: the plugin adds keys t
 | --- | --- | --- |
 | `admin.components.Nav` | **replaces** | The grouped icon sidebar, ⌘K pill and user block. |
 | `admin.components.views.dashboard.Component` | **replaces** | The stat-card dashboard. |
-| `admin.components.providers` | adds 4 (5 with `nav.collapsibleGroups`) | `BootScript` (replays the header customizer's overrides before the first paint), `AvatarProvider` (resolves the user avatar server-side), `ThemeProvider` (injects the `--pt-*` tokens) and `ListQuickActions` (row-hover edit/delete). With `nav.collapsibleGroups`, also `NavGroupsProvider` (reads the user's folded groups for the first paint). |
-| `admin.components.actions` | adds 1 | `HeaderActions` — customizer, light/dark toggle, user menu. |
+| `admin.components.providers` | adds 5 (6 with `nav.collapsibleGroups`) | `BootScript` (replays the header customizer's overrides before the first paint, unless `customizer: false`), `AvatarProvider` (resolves the user avatar server-side), `ThemeStyles` (injects the `--pt-*` tokens, also on the logged-out pages), `ThemeProvider` (seeds the icon cache) and `ListQuickActions` (row-hover edit/delete). With `nav.collapsibleGroups`, also `NavGroupsProvider` (reads the user's folded groups for the first paint). |
+| `admin.components.actions` | adds 1 | `HeaderActions` — customizer (unless `customizer: false`), light/dark toggle, user menu. |
 | `admin.components.beforeLogin` | adds 1 | `LoginHero` — the brand panel. The split login layout only applies when it renders. |
 | `admin.custom.payloadTheme` | adds 1 | The resolved theme config the client components read. |
 | `admin.dependencies` | adds 1 per widget | So `generate:importmap` finds your `dashboard.widgets`. |

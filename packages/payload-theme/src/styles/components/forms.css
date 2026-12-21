@@ -9,9 +9,16 @@
  * logic.
  * ==================================================================== */
 @layer payload {
-  /* ---- text-like inputs + textarea ---- */
-  .field-type input:not([type='checkbox']):not(.section-title__input),
-  .field-type textarea {
+  /* ---- text-like inputs + textarea, and the list filter's value inputs
+   * (text, number, date), which aren't inside a .field-type ----
+   * Not react-select's search input (`.rs__input`): it's a few pixels wide
+   * inside the select's control, which already wears the frame and the
+   * focus ring, so a frame of its own showed as a small box around the
+   * text cursor. */
+  .field-type input:not([type='checkbox']):not(.section-title__input):not(.rs__input),
+  .field-type textarea,
+  .condition__value :is(.condition-value-text, .condition-value-number),
+  .condition__value .react-datepicker__input-container input {
     border: 1px solid var(--pt-input-border);
     border-radius: var(--pt-radius-ctl);
     box-shadow: var(--pt-shadow-xs);
@@ -20,10 +27,30 @@
       box-shadow 0.12s ease;
   }
 
-  .field-type input:not([type='checkbox']):not(.section-title__input):focus,
-  .field-type input:not([type='checkbox']):not(.section-title__input):focus-visible,
+  .field-type input:not([type='checkbox']):not(.section-title__input):not(.rs__input):focus,
+  .field-type input:not([type='checkbox']):not(.section-title__input):not(.rs__input):focus-visible,
   .field-type textarea:focus,
-  .field-type textarea:focus-visible {
+  .field-type textarea:focus-visible,
+  .condition__value :is(.condition-value-text, .condition-value-number):focus,
+  .condition__value .react-datepicker__input-container input:focus {
+    outline: none;
+    background: var(--theme-input-bg);
+    border: 1px solid var(--pt-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--pt-accent-ring) 18%, transparent);
+  }
+
+  /* ---- date pickers outside a .field-type (the Schedule Publish drawer's
+   * time) look like the inputs above ---- */
+  .date-time-picker .react-datepicker__input-container input {
+    border: 1px solid var(--pt-input-border);
+    border-radius: var(--pt-radius-ctl);
+    box-shadow: var(--pt-shadow-xs);
+    transition:
+      border-color 0.12s ease,
+      box-shadow 0.12s ease;
+  }
+
+  .date-time-picker .react-datepicker__input-container input:focus {
     outline: none;
     background: var(--theme-input-bg);
     border: 1px solid var(--pt-accent);
@@ -94,13 +121,23 @@
     display: none;
   }
 
-  /* checked: accent track + thumb slides across */
+  /* checked: accent track + thumb slides across, to the same 2px from the
+   * border it keeps when off: 34px track - 2 × 1px border - 2 × 2px - 14px thumb */
   .field-type.checkbox .checkbox-input--checked .checkbox-input__input {
     background: var(--pt-accent);
     border-color: var(--pt-accent);
   }
   .field-type.checkbox .checkbox-input--checked .checkbox-input__icon {
-    transform: translate(16px, -50%);
+    transform: translate(14px, -50%);
+  }
+
+  /* read-only: the track colors above and the label color beat Payload's
+   * read-only styles, so fade the switch and grey the label like Payload does */
+  .field-type.checkbox .checkbox-input--read-only .checkbox-input__input {
+    opacity: 0.5;
+  }
+  .field-type.checkbox .checkbox-input--read-only label {
+    color: var(--theme-elevation-400);
   }
 
   /* Payload paints the checkbox focus glow with a hard-coded, !important
@@ -134,9 +171,25 @@
       border-color 0.12s ease,
       box-shadow 0.12s ease;
   }
+  /* A multi select grows a row per line of chips. With `radius: 'full'`
+   * (999px) that turned it into an oval that cut into its chips. Half the
+   * control's height is still a pill on one line, and rounds the corners of
+   * a taller one. */
+  .rs__control:has(.rs__value-container--is-multi) {
+    border-radius: min(var(--pt-radius-ctl), calc(var(--pt-ctl-h, 40px) / 2));
+  }
   .rs__control--is-focused {
     border-color: var(--pt-accent);
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--pt-accent-ring) 18%, transparent);
+  }
+  /* Payload draws the timezone select (next to a date field with a
+   * timezone, and in the Schedule Publish drawer) without a border or
+   * background, so it has no padding at its sides. With the border above,
+   * the text and the chevron touched it. Same background and padding as
+   * the other selects (Payload's base(0.6)). */
+  .timezone-picker-wrapper .timezone-picker .rs__control {
+    background: var(--theme-input-bg);
+    padding-inline: 12px;
   }
 
   /* dropdown menu = shadcn popover */
@@ -153,8 +206,11 @@
   .rs__menu-list {
     padding: 4px;
   }
+  /* options follow the menu's corners: its radius minus the list's 4px
+   * padding, so the highlight is concentric with the menu at every radius
+   * setting (and with a custom `--pt-radius-card`) */
   .rs__option {
-    border-radius: var(--pt-radius-item);
+    border-radius: max(0px, calc(var(--pt-radius-card) - 4px));
     transition: background-color 0.1s ease;
   }
   .rs__option--is-focused {
@@ -170,10 +226,34 @@
     background-color: color-mix(in srgb, var(--pt-accent) 16%, transparent);
   }
 
+  /* the edit button in a single-value relationship shows a background on
+   * hover: give it the control radius, and room around the icon so a round
+   * background doesn't cut off its corners (the negative margin keeps the
+   * layout; Payload's margin-left is 5px) */
+  .relationship--single-value__drawer-toggler {
+    padding: 3px;
+    margin: -3px -3px -3px 2px;
+    border-radius: var(--pt-radius-ctl);
+  }
+
   /* multi-value chips -> quiet neutral badges */
   .rs__multi-value {
     border-radius: 999px;
     background: var(--theme-elevation-100);
+  }
+  /* A relationship full of chips in a narrow cell, where the control no
+   * longer wraps (form-grid.css): the select gives up the room beside its
+   * "+" instead of pushing it out of the field (as a flex item it was at
+   * least as wide as its widest chip), and the chips truncate their labels
+   * instead of squeezing their edit and remove buttons away. */
+  .relationship__wrap > .react-select-container,
+  .relationship--multi-value-label,
+  .relationship--multi-value-label__content {
+    min-width: 0;
+  }
+  .relationship--multi-value-label__drawer-toggler,
+  .multi-value-remove {
+    flex-shrink: 0;
   }
 }
 

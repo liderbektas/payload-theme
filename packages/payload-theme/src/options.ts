@@ -116,6 +116,16 @@ export interface NavOptions {
   collapsibleGroups?: 'collapsed' | boolean
 }
 
+export interface BlockOptions {
+  /**
+   * Per-block-type icons in the rows of a blocks field, keyed by block slug.
+   * Values are lucide icon names in kebab-case (e.g. `'quote'`,
+   * `'calendar-days'`) — any icon from https://lucide.dev works. Unmapped
+   * blocks keep the built-in glyph for their slug, or the generic layers icon.
+   */
+  icons?: Record<string, string>
+}
+
 /** Grid width of one dashboard widget. @default 'half' */
 export type DashboardWidgetWidth = 'full' | 'half' | 'third'
 
@@ -198,6 +208,13 @@ export interface PayloadThemeOptions {
    */
   frame?: ThemeFrame
   /**
+   * Show the live theme customizer (the palette button in the header). Set to
+   * `false` to fix the look to your config for every user: the button is
+   * gone and overrides a browser saved earlier are no longer applied.
+   * @default true
+   */
+  customizer?: boolean
+  /**
    * Sidebar logo, rendered as `<img>` at the top of the nav. A URL
    * (`'/logo.svg'`) or `{ light, dark }` URLs to swap artwork per color
    * scheme. Falls back to Payload's own logo when omitted.
@@ -224,6 +241,8 @@ export interface PayloadThemeOptions {
   avatar?: ThemeAvatarOption
   /** Sidebar navigation options. */
   nav?: NavOptions
+  /** Blocks field options. */
+  blocks?: BlockOptions
   /** Dashboard widget area (rendered below the built-in dashboard content). */
   dashboard?: DashboardOptions
   /** Copy shown on the login screen's brand panel. */
@@ -260,6 +279,8 @@ export interface ResolvedThemeConfig {
   radius: ThemeRadius
   /** Neutral family, dark depth, density and frame — read by the header customizer. */
   surface: SurfaceOptions
+  /** Whether the header customizer renders and its saved overrides apply. */
+  customizer: boolean
   /** The configured font option as given ('default' when omitted). */
   font: string
   /** Webfont stylesheet URL when the font needs loading (inter/geist), else null. */
@@ -278,6 +299,10 @@ export interface ResolvedThemeConfig {
     dockedMinWidth: null | number
     /** Whether groups fold, and how they start: false keeps them always open. */
     collapsibleGroups: 'collapsed' | 'open' | false
+    icons: Record<string, string>
+  }
+  blocks: {
+    /** Block slug → lucide icon name, drawn in the block rows' headers. */
     icons: Record<string, string>
   }
   /** Unset fields fall back to the defaults at render time. */
@@ -531,6 +556,12 @@ export function resolveOptions(options: PayloadThemeOptions): {
   assertOneOf(surface.density, DENSITIES, 'density')
   assertOneOf(surface.frame, FRAMES, 'frame')
 
+  const customizer = options.customizer ?? true
+  assert(
+    typeof customizer === 'boolean',
+    `customizer must be true or false, got '${String(customizer)}'.`,
+  )
+
   const icons = options.nav?.icons ?? {}
   assert(
     icons && typeof icons === 'object' && !Array.isArray(icons),
@@ -538,6 +569,20 @@ export function resolveOptions(options: PayloadThemeOptions): {
   )
   for (const [slug, name] of Object.entries(icons)) {
     assert(typeof name === 'string', `nav.icons['${slug}'] must be a string lucide icon name.`)
+  }
+
+  const blockIcons = options.blocks?.icons ?? {}
+  assert(
+    blockIcons && typeof blockIcons === 'object' && !Array.isArray(blockIcons),
+    'blocks.icons must be an object mapping block slugs to lucide icon names.',
+  )
+  for (const [slug, name] of Object.entries(blockIcons)) {
+    // the slug ends up in a CSS class selector (`.blocks-field__block-pill-<slug>`)
+    assert(
+      /^[\w-]+$/.test(slug),
+      `blocks.icons: '${slug}' isn't a block slug: use letters, digits, '-' and '_'.`,
+    )
+    assert(typeof name === 'string', `blocks.icons['${slug}'] must be a string lucide icon name.`)
   }
 
   const dockedMinWidth = options.nav?.dockedMinWidth ?? null
@@ -602,6 +647,7 @@ export function resolveOptions(options: PayloadThemeOptions): {
       preset: presetKey,
       radius,
       surface,
+      customizer,
       font,
       fontURL: resolvedFont.url,
       dashboard: { widgets },
@@ -610,6 +656,7 @@ export function resolveOptions(options: PayloadThemeOptions): {
       logoLink,
       avatar,
       nav: { collapsibleGroups, dockedMinWidth, icons },
+      blocks: { icons: blockIcons },
       login: { heading: loginHeading, tagline: loginTagline },
       fallbackIconName: DEFAULTS.fallbackIconName,
       iconNodes: {}, // filled by the plugin (async)

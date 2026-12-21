@@ -190,6 +190,22 @@ describe('resolveOptions — logoLink', () => {
   })
 })
 
+describe('resolveOptions — customizer', () => {
+  it('defaults to true, so the header customizer shows as before', () => {
+    expect(resolveOptions({}).resolved.customizer).toBe(true)
+  })
+
+  it('passes false through to turn the customizer off', () => {
+    expect(resolveOptions({ customizer: false }).resolved.customizer).toBe(false)
+  })
+
+  it('rejects a non-boolean with a clear error', () => {
+    expect(() => resolveOptions({ customizer: 'no' as unknown as boolean })).toThrow(
+      /customizer must be true or false/,
+    )
+  })
+})
+
 describe('resolveOptions — surface (neutral, darkMode, density, frame)', () => {
   it('defaults to zinc / deep / comfortable / inset', () => {
     expect(resolveOptions({}).resolved.surface).toEqual({
@@ -272,5 +288,31 @@ describe('resolveOptions — nav.collapsibleGroups', () => {
     expect(() =>
       resolveOptions({ nav: { collapsibleGroups: collapsibleGroups as 'collapsed' } }),
     ).toThrow(/nav\.collapsibleGroups must be true, false or 'collapsed'/)
+  })
+})
+
+describe('resolveOptions — blocks.icons', () => {
+  it('resolves to an empty map when omitted', () => {
+    expect(resolveOptions({}).resolved.blocks.icons).toEqual({})
+  })
+
+  it('passes the slug → icon name map through', () => {
+    const icons = { 'call-to_action': 'megaphone', quote: 'quote' }
+    expect(resolveOptions({ blocks: { icons } }).resolved.blocks.icons).toEqual(icons)
+  })
+
+  it('rejects a slug that would break out of the CSS class selector', () => {
+    expect(() => resolveOptions({ blocks: { icons: { 'quote, body': 'quote' } } })).toThrow(
+      /blocks\.icons: 'quote, body' isn't a block slug/,
+    )
+  })
+
+  it('rejects a non-string icon name or a non-object map', () => {
+    expect(() => resolveOptions({ blocks: { icons: { quote: 1 as unknown as string } } })).toThrow(
+      /blocks\.icons\['quote'\] must be a string/,
+    )
+    expect(() =>
+      resolveOptions({ blocks: { icons: ['quote'] as unknown as Record<string, string> } }),
+    ).toThrow(/blocks\.icons must be an object/)
   })
 })

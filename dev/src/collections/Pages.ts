@@ -22,6 +22,9 @@ export const Pages: CollectionConfig = {
   versions: {
     drafts: {
       autosave: false,
+      // Publish gets a menu with Schedule Publish, whose drawer has a date
+      // picker and a timezone select outside a field.
+      schedulePublish: true,
     },
     maxPerDoc: 25,
   },
