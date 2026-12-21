@@ -73,7 +73,9 @@
   @media (min-width: 1025px) {
     .collection-list {
       /* space the search bar gives up for the docked actions; grows when a
-       * second action (e.g. Media's Bulk Upload) renders next to Create */
+       * second action (e.g. Media's Bulk Upload) renders next to Create.
+       * A fallback until hydration: useListActionsReserve (run by
+       * ListQuickActions) measures the actions and sets it on the list. */
       --pt-list-actions-reserve: 152px;
     }
     .collection-list:has(.list-header__title-actions > :nth-child(2)) {
