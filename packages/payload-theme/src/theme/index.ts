@@ -104,6 +104,7 @@ export {
   type Scale,
   type ScaleStep,
 } from './scale.js'
+export { blockIconsToCss, iconNodeToSvg } from './blockIcons.js'
 export { isValidHex, normalizeHex } from './validate.js'
 export { themeToCss, type ThemeCssOptions } from './css.js'
 export { FONT_KEYS, FONT_PRESETS, resolveFont, type ThemeFontKey } from './fonts.js'
