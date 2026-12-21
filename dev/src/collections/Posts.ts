@@ -91,6 +91,15 @@ export const Posts: CollectionConfig = {
       hasMany: true,
     },
     {
+      // Exercises the edit button of a single-value relationship.
+      name: 'author',
+      type: 'relationship',
+      relationTo: 'users',
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
       name: 'coverImage',
       type: 'upload',
       relationTo: 'media',
