@@ -10,8 +10,12 @@
  * ==================================================================== */
 @layer payload {
   /* ---- text-like inputs + textarea, and the list filter's value inputs
-   * (text, number, date), which aren't inside a .field-type ---- */
-  .field-type input:not([type='checkbox']):not(.section-title__input),
+   * (text, number, date), which aren't inside a .field-type ----
+   * Not react-select's search input (`.rs__input`): it's a few pixels wide
+   * inside the select's control, which already wears the frame and the
+   * focus ring, so a frame of its own showed as a small box around the
+   * text cursor. */
+  .field-type input:not([type='checkbox']):not(.section-title__input):not(.rs__input),
   .field-type textarea,
   .condition__value :is(.condition-value-text, .condition-value-number),
   .condition__value .react-datepicker__input-container input {
@@ -23,8 +27,8 @@
       box-shadow 0.12s ease;
   }
 
-  .field-type input:not([type='checkbox']):not(.section-title__input):focus,
-  .field-type input:not([type='checkbox']):not(.section-title__input):focus-visible,
+  .field-type input:not([type='checkbox']):not(.section-title__input):not(.rs__input):focus,
+  .field-type input:not([type='checkbox']):not(.section-title__input):not(.rs__input):focus-visible,
   .field-type textarea:focus,
   .field-type textarea:focus-visible,
   .condition__value :is(.condition-value-text, .condition-value-number):focus,
@@ -158,8 +162,11 @@
   .rs__menu-list {
     padding: 4px;
   }
+  /* options follow the menu's corners: its radius minus the list's 4px
+   * padding, so the highlight is concentric with the menu at every radius
+   * setting (and with a custom `--pt-radius-card`) */
   .rs__option {
-    border-radius: var(--pt-radius-item);
+    border-radius: max(0px, calc(var(--pt-radius-card) - 4px));
     transition: background-color 0.1s ease;
   }
   .rs__option--is-focused {
@@ -173,6 +180,16 @@
   }
   .rs__option--is-selected.rs__option--is-focused {
     background-color: color-mix(in srgb, var(--pt-accent) 16%, transparent);
+  }
+
+  /* the edit button in a single-value relationship shows a background on
+   * hover: give it the control radius, and room around the icon so a round
+   * background doesn't cut off its corners (the negative margin keeps the
+   * layout; Payload's margin-left is 5px) */
+  .relationship--single-value__drawer-toggler {
+    padding: 3px;
+    margin: -3px -3px -3px 2px;
+    border-radius: var(--pt-radius-ctl);
   }
 
   /* multi-value chips -> quiet neutral badges */
