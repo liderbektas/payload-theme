@@ -6,6 +6,12 @@ All notable changes to `payload-theme` are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- **The edit view's sidebar scrolls with the page.** The theme unpins it, but
+  kept the one-screen height and scrollbar Payload gives a pinned one, so a
+  long sidebar scrolled on its own beside the page.
+
 ## [0.12.0] — 2026-12-21
 
 ### Added
