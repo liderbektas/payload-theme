@@ -118,9 +118,12 @@
    * the full-height column, so carding it painted a wall to the edge. */
   .template-default__wrap > .collection-edit .document-fields__sidebar-wrap {
     position: static;
+    height: auto; /* Payload's one-screen height only suits a pinned column */
   }
   .template-default__wrap > .collection-edit .document-fields__sidebar {
     background: transparent;
+    height: auto;
+    overflow: visible; /* scroll with the page, not inside the column */
   }
   .template-default__wrap > .collection-edit .document-fields__sidebar-fields {
     background: var(--theme-elevation-0);
