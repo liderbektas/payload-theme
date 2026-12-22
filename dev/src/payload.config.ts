@@ -64,6 +64,10 @@ export default buildConfig({
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
   db: sqliteAdapter({
+    // The e2e tests write to this file from their own process while the dev
+    // server has it open. Wait for a lock instead of failing at once with
+    // "database is locked".
+    busyTimeout: 10_000,
     client: {
       url: process.env.DATABASE_URI || '',
     },
