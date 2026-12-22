@@ -6,6 +6,29 @@ All notable changes to `payload-theme` are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- **Run `payload generate:importmap` after upgrading.** The sidebar is now
+  mounted through a server component, `payload-theme/rsc#Nav` (it was
+  `payload-theme/client#Nav`). With an import map that lacks it, Payload logs
+  "PayloadComponent not found in importMap" and shows its own stock sidebar
+  instead of the theme's, until the map is regenerated.
+
+### Fixed
+
+- **The sidebar and dashboard dropped Payload's own slots.** A project's
+  `admin.components.beforeNav`, `beforeNavLinks`, `afterNavLinks` and
+  `afterNav` (links to custom views, say) and its `beforeDashboard` and
+  `afterDashboard` (notices) vanished once the theme replaced Payload's nav
+  and dashboard. Both now render them with the props Payload gives them:
+  `beforeNavLinks` and `afterNavLinks` inside the scrolling menu, `beforeNav`
+  under the search pill, `afterNav` above the user block, and the dashboard
+  slots above and below everything else. Payload's `NavGroup` and `nav__link`
+  links in the menu take the theme's group and link look, labels in line with
+  the theme's own. A `NavGroup` folds as it does in the stock panel; where it
+  starts open or closed is up to the project's own code, and a slot group
+  that shares a label with a collection group shares its saved state.
+
 ## [0.12.0] — 2026-12-21
 
 ### Added

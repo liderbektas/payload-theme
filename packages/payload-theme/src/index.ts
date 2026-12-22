@@ -168,7 +168,9 @@ export const payloadTheme =
     }
 
     const components = { ...config.admin.components }
-    components.Nav = 'payload-theme/client#Nav'
+    // A server component, so it can render Payload's own nav slots
+    // (beforeNav, beforeNavLinks, afterNavLinks, afterNav) into the sidebar.
+    components.Nav = 'payload-theme/rsc#Nav'
     components.providers = [
       ...(components.providers ?? []),
       // replays the header customizer's overrides before the first paint; a

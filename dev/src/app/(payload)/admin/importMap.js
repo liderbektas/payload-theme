@@ -23,8 +23,10 @@ import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BoolCell as BoolCell_f436cf2a4719114d9e44505773a04007 } from 'payload-theme/client'
 import { MediaListToggle as MediaListToggle_f436cf2a4719114d9e44505773a04007 } from 'payload-theme/client'
-import { Nav as Nav_f436cf2a4719114d9e44505773a04007 } from 'payload-theme/client'
+import { Nav as Nav_37fe5310e1c82b2fade6b239ca4c79e5 } from 'payload-theme/rsc'
 import { HeaderActions as HeaderActions_f436cf2a4719114d9e44505773a04007 } from 'payload-theme/client'
+import { ShortcutsNav as ShortcutsNav_4db440d414c874e5b0587975dfb59123 } from '../../../components/slots/ShortcutsNav'
+import { DashboardNotice as DashboardNotice_b363526f68a3cca5a9d357f0fbb018de } from '../../../components/slots/DashboardNotice'
 import { LoginHero as LoginHero_37fe5310e1c82b2fade6b239ca4c79e5 } from 'payload-theme/rsc'
 import { BootScript as BootScript_37fe5310e1c82b2fade6b239ca4c79e5 } from 'payload-theme/rsc'
 import { AvatarProvider as AvatarProvider_37fe5310e1c82b2fade6b239ca4c79e5 } from 'payload-theme/rsc'
@@ -61,8 +63,10 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "payload-theme/client#BoolCell": BoolCell_f436cf2a4719114d9e44505773a04007,
   "payload-theme/client#MediaListToggle": MediaListToggle_f436cf2a4719114d9e44505773a04007,
-  "payload-theme/client#Nav": Nav_f436cf2a4719114d9e44505773a04007,
+  "payload-theme/rsc#Nav": Nav_37fe5310e1c82b2fade6b239ca4c79e5,
   "payload-theme/client#HeaderActions": HeaderActions_f436cf2a4719114d9e44505773a04007,
+  "/components/slots/ShortcutsNav#ShortcutsNav": ShortcutsNav_4db440d414c874e5b0587975dfb59123,
+  "/components/slots/DashboardNotice#DashboardNotice": DashboardNotice_b363526f68a3cca5a9d357f0fbb018de,
   "payload-theme/rsc#LoginHero": LoginHero_37fe5310e1c82b2fade6b239ca4c79e5,
   "payload-theme/rsc#BootScript": BootScript_37fe5310e1c82b2fade6b239ca4c79e5,
   "payload-theme/rsc#AvatarProvider": AvatarProvider_37fe5310e1c82b2fade6b239ca4c79e5,

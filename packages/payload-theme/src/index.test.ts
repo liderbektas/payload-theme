@@ -54,3 +54,10 @@ describe('payloadTheme — nav.collapsibleGroups', () => {
     )
   })
 })
+
+describe('payloadTheme — Nav', () => {
+  it("mounts the server Nav, which renders Payload's nav slots", async () => {
+    const config = await payloadTheme({})({} as Config)
+    expect(config.admin?.components?.Nav).toBe('payload-theme/rsc#Nav')
+  })
+})

@@ -232,6 +232,18 @@
     outline-offset: 2px;
   }
 
+  /* the project's beforeDashboard / afterDashboard, spaced like the widgets;
+   * a slot whose component renders nothing takes no room */
+  .pt-dash__slot:empty {
+    display: none;
+  }
+  .pt-dash__slot--before {
+    margin-bottom: 16px;
+  }
+  .pt-dash__slot--after {
+    margin-top: 16px;
+  }
+
   /* -- custom widget area (plugin option `dashboard.widgets`) ---------------
    * A 12-column grid below the built-in dashboard content. Each widget cell
    * is a plain container (no card chrome forced on it) so a widget can be a
