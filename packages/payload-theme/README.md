@@ -443,8 +443,8 @@ No component is forked and no file of yours is rewritten: the plugin adds keys t
 
 | Key | Effect | What it is |
 | --- | --- | --- |
-| `admin.components.Nav` | **replaces** | The grouped icon sidebar, ⌘K pill and user block. |
-| `admin.components.views.dashboard.Component` | **replaces** | The stat-card dashboard. |
+| `admin.components.Nav` | **replaces** | The grouped icon sidebar, ⌘K pill and user block. Your `beforeNavLinks` and `afterNavLinks` render inside the menu, `beforeNav` under the search pill and `afterNav` above the user block; Payload's `NavGroup` and `nav__link` take the theme's look there. |
+| `admin.components.views.dashboard.Component` | **replaces** | The stat-card dashboard. Your `beforeDashboard` and `afterDashboard` still render above and below it. |
 | `admin.components.providers` | adds 4 (5 with `nav.collapsibleGroups`) | `BootScript` (replays the header customizer's overrides before the first paint), `AvatarProvider` (resolves the user avatar server-side), `ThemeProvider` (injects the `--pt-*` tokens) and `ListQuickActions` (row-hover edit/delete). With `nav.collapsibleGroups`, also `NavGroupsProvider` (reads the user's folded groups for the first paint). |
 | `admin.components.actions` | adds 1 | `HeaderActions` — customizer, light/dark toggle, user menu. |
 | `admin.components.beforeLogin` | adds 1 | `LoginHero` — the brand panel. The split login layout only applies when it renders. |

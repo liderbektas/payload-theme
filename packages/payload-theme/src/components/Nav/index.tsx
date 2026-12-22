@@ -233,7 +233,20 @@ const useNavScrollMemory = () => {
   return ref
 }
 
-export const Nav: React.FC = () => {
+/** Payload's own nav slots, rendered on the server by NavServer. */
+export type NavSlots = {
+  /** `admin.components.afterNav`: below the menu, above the user block
+   * (Payload's stock nav puts it below its logout button). */
+  afterNav?: React.ReactNode
+  /** `admin.components.afterNavLinks`: inside the menu, after the groups. */
+  afterNavLinks?: React.ReactNode
+  /** `admin.components.beforeNav`: above the menu, under the search pill. */
+  beforeNav?: React.ReactNode
+  /** `admin.components.beforeNavLinks`: inside the menu, before Dashboard. */
+  beforeNavLinks?: React.ReactNode
+}
+
+export const Nav: React.FC<NavSlots> = ({ afterNav, afterNavLinks, beforeNav, beforeNavLinks }) => {
   const pathname = usePathname()
   const { config } = useConfig()
   const { i18n } = useTranslation()
@@ -397,9 +410,11 @@ export const Nav: React.FC = () => {
           )}
         </Link>
         <NavSearch />
+        {beforeNav ? <div className="pt-nav__slot">{beforeNav}</div> : null}
         {/* Only this middle block scrolls — the logo/search above and the
          * user block below stay pinned at any content height. */}
         <nav className="nav__wrap pt-nav__wrap" ref={menuRef}>
+          {beforeNavLinks}
           <div className="pt-nav__group">
             <NavItemLink item={dashboardItem} exact pathname={pathname} />
           </div>
@@ -425,7 +440,9 @@ export const Nav: React.FC = () => {
               </div>
             )
           })}
+          {afterNavLinks}
         </nav>
+        {afterNav ? <div className="pt-nav__slot">{afterNav}</div> : null}
         <div className="nav__controls pt-nav__controls">
           <UserMenu variant="sidebar" />
         </div>

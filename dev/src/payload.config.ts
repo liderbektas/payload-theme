@@ -28,6 +28,13 @@ export default buildConfig({
     importMap: {
       baseDir: path.resolve(dirname),
     },
+    // Payload's own nav and dashboard slots, which the theme keeps. They
+    // render only with ?slots=1 (tests/e2e/nav-slots.e2e.spec.ts), so the
+    // screenshot suite keeps the default sidebar and dashboard.
+    components: {
+      afterNavLinks: ['/components/slots/ShortcutsNav#ShortcutsNav'],
+      beforeDashboard: ['/components/slots/DashboardNotice#DashboardNotice'],
+    },
     // Exercises the live-preview toggle in the doc toolbar (a theming target).
     livePreview: {
       collections: ['posts'],

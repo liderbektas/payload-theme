@@ -223,6 +223,136 @@
     white-space: nowrap;
   }
 
+  /* beforeNav / afterNav sit outside the scrolling menu, at their own
+   * height; only the menu between them gives way */
+  .pt-nav__slot {
+    flex-shrink: 0;
+  }
+
+  /* ---- Payload's own nav pieces in the slots ----
+   * Content placed with admin.components.beforeNavLinks / afterNavLinks is
+   * usually built from Payload's NavGroup and `nav__link` links, as it would
+   * be for the stock nav. Those take the theme's group and link look here, so
+   * a project's own links sit in the sidebar like the theme's. A link with
+   * no icon is indented by the icon's width, so labels line up. */
+  .pt-nav .nav-group {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0;
+  }
+  .pt-nav .nav-group__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    margin: 12px 0 0;
+    padding: 4px 10px;
+    border: 0;
+    border-radius: var(--pt-radius-item);
+    background: none;
+    color: var(--theme-elevation-500);
+    font-family: inherit;
+    font-size: var(--pt-text-sm);
+    font-weight: 500;
+    line-height: inherit;
+    text-align: start;
+    text-transform: none;
+    cursor: pointer;
+  }
+  .pt-nav .nav-group__toggle:hover {
+    color: var(--theme-elevation-800);
+  }
+  .pt-nav .nav-group__toggle:focus-visible {
+    outline: 2px solid var(--pt-accent-ring);
+    outline-offset: -2px;
+  }
+  .pt-nav .nav-group__indicator {
+    display: flex;
+  }
+  .pt-nav .nav-group__indicator svg {
+    width: 14px;
+    height: 14px;
+    margin: 0;
+  }
+  /* Payload turns the chevron itself with an inline style (up open, down
+   * folded); turning its wrapper as well gives the theme's own directions:
+   * down open, toward the text's end folded. `>` because Payload puts the
+   * same class on the svg, which must not turn a second time */
+  .pt-nav .nav-group__toggle--open > .nav-group__indicator {
+    transform: rotate(180deg);
+  }
+  .pt-nav .nav-group__toggle--collapsed > .nav-group__indicator {
+    transform: rotate(-90deg);
+  }
+  [dir='rtl'] .pt-nav .nav-group__toggle--collapsed > .nav-group__indicator {
+    transform: rotate(90deg);
+  }
+  .pt-nav .nav-group__indicator svg .stroke {
+    stroke: currentColor;
+  }
+  .pt-nav .nav-group__content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .pt-nav .nav__link {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin: 0;
+    /* starts after 10px + the 16px icon + its 10px gap, as the theme's own */
+    padding-block: 8px;
+    padding-inline: 36px 10px;
+    border-radius: var(--pt-radius-ctl);
+    color: var(--theme-elevation-600);
+    font-size: var(--pt-text-base);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  /* a link that brings its own icon starts where the theme's icons do */
+  .pt-nav .nav__link:has(> svg) {
+    gap: 10px;
+    padding-inline: 10px;
+  }
+  .pt-nav a.nav__link:hover,
+  .pt-nav a.nav__link:focus-visible {
+    text-decoration: none;
+    color: var(--theme-text);
+    background: color-mix(in srgb, var(--theme-elevation-500) 12%, transparent);
+  }
+  /* Payload marks the current link with an inner indicator; a project's own
+   * links often add `active` instead */
+  .pt-nav .nav__link:has(.nav__link-indicator),
+  .pt-nav .nav__link.active {
+    background: var(--pt-accent);
+    color: var(--pt-accent-contrast);
+    box-shadow: var(--pt-shadow-xs);
+  }
+  .pt-nav a.nav__link:has(.nav__link-indicator):hover,
+  .pt-nav a.nav__link:has(.nav__link-indicator):focus-visible,
+  .pt-nav a.nav__link.active:hover,
+  .pt-nav a.nav__link.active:focus-visible {
+    background: var(--pt-accent-hover);
+    color: var(--pt-accent-contrast);
+  }
+  .pt-nav .nav__link-indicator {
+    display: none;
+  }
+  .pt-nav .nav__link-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pt-nav .nav__link {
+      transition:
+        background-color 0.12s ease,
+        color 0.12s ease;
+    }
+  }
+
   /* ---- bottom user block (shadcn sidebar footer, faithfully) --------------
    * One full-width GHOST trigger (no border, no card chrome — it's a sidebar
    * item, not a form control): accent initials avatar + name/email + up/down

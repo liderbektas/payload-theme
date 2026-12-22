@@ -239,6 +239,8 @@ export async function Dashboard(props: DashboardViewServerProps) {
       req: { i18n, payload, user },
       visibleEntities,
     },
+    params,
+    searchParams,
   } = props
 
   const {
@@ -378,10 +380,26 @@ export async function Dashboard(props: DashboardViewServerProps) {
   // any Payload custom component. No widgets configured → nothing renders.
   const customWidgets: ResolvedDashboardWidget[] = theme?.dashboard?.widgets ?? []
 
+  // Payload's own `admin.components.beforeDashboard` / `afterDashboard`,
+  // rendered with the props its default dashboard gives them, above and below
+  // everything else (custom widgets included).
+  const { afterDashboard, beforeDashboard } = admin?.components ?? {}
+  const slot = (Component: typeof beforeDashboard, place: 'after' | 'before') =>
+    Component ? (
+      <div className={`pt-dash__slot pt-dash__slot--${place}`}>
+        {RenderServerComponent({
+          Component,
+          importMap: payload.importMap,
+          serverProps: { i18n, locale, params, payload, permissions, searchParams, user },
+        })}
+      </div>
+    ) : null
+
   // Keep Payload's `gutter dashboard` classes so the layout rules in the
   // stylesheet target this view exactly like the default dashboard.
   return (
     <Gutter className="dashboard pt-dash">
+      {slot(beforeDashboard, 'before')}
       <div className="pt-dash__grid">
         {cells.map(({ Component, key, span }) => (
           <div
@@ -410,6 +428,7 @@ export async function Dashboard(props: DashboardViewServerProps) {
           ))}
         </div>
       ) : null}
+      {slot(afterDashboard, 'after')}
     </Gutter>
   )
 }
