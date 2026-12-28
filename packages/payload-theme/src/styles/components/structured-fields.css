@@ -323,14 +323,31 @@
     font-weight: 600;
     color: var(--theme-text);
   }
+  /* no room for the label and the actions side by side (phones, nested
+   * rows): the actions move to their own line, still at the end */
+  .array-field__header-wrap,
+  .blocks-field__header-wrap {
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 4px;
+  }
+  /* the heading's larger line would push its small label off center */
+  .array-field__title,
+  .blocks-field__heading-with-error h3 {
+    display: flex;
+  }
   .array-field__header-actions,
   .blocks-field__header-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
     align-items: center;
     gap: 4px;
+    margin-inline-start: auto;
   }
   button.array-field__header-action,
   button.blocks-field__header-action {
     display: inline-flex;
+    white-space: nowrap;
     align-items: center;
     gap: 6px;
     padding: 4px 9px;
@@ -369,6 +386,20 @@
   .array-field__header-actions li:nth-child(2) > button,
   .blocks-field__header-actions li:nth-child(2) > button {
     --pt-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 15 5 5 5-5'/%3E%3Cpath d='m7 9 5-5 5 5'/%3E%3C/svg%3E");
+  }
+
+  /* phones: no glyphs and less space, so the actions fit on one line in
+   * most languages */
+  @media (max-width: 768px) {
+    button.array-field__header-action,
+    button.blocks-field__header-action {
+      margin-inline-start: 0;
+      padding-inline: 6px;
+    }
+    .array-field__header-actions li > button::before,
+    .blocks-field__header-actions li > button::before {
+      display: none;
+    }
   }
 
   /* ---- "Add Layout" drawer: block-type pickers as shadcn cards ---- */
