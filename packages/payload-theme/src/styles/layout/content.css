@@ -163,6 +163,27 @@
     padding: 10px 0;
   }
 
+  /* ≤1024px Payload scrolls the buttons sideways under a fade, which cut
+   * off Publish on phones. Let them wrap, lined up with the cards below. */
+  @media (max-width: 1024px) {
+    .doc-controls__controls-wrapper {
+      height: auto;
+      min-height: var(--doc-controls-height);
+      padding-block: 5px;
+      padding-inline-end: 0;
+    }
+    .doc-controls__controls {
+      flex: 1 1 0;
+      flex-wrap: wrap;
+      min-width: 0;
+      padding-inline: 0;
+      overflow: visible;
+    }
+    .doc-controls__controls::after {
+      display: none;
+    }
+  }
+
   /* meta line: status chip + "·"-separated muted timestamps */
   .doc-controls__meta {
     align-items: center;
