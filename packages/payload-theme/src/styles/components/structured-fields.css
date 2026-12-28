@@ -24,6 +24,7 @@
    * lifts the clip ONLY while a select is open — corner clipping is preserved
    * at rest — and only for the card that actually contains the open menu.
    * (The menu's own z-index lift lives with its styling in forms.css.)
+   * A date picker's calendar is rendered inline and only while open as well.
    *
    * Rich text editors render their slash menu, inline toolbar, link editor
    * and block handles inside the card as well, positioned against the
@@ -33,6 +34,9 @@
   .collapsible:has(.rs__menu),
   .blocks-field__rows:has(.rs__menu),
   .array-field__draggable-rows:has(.rs__menu),
+  .collapsible:has(.react-datepicker-popper),
+  .blocks-field__rows:has(.react-datepicker-popper),
+  .array-field__draggable-rows:has(.react-datepicker-popper),
   .collapsible:has(.rich-text-lexical),
   .blocks-field__rows:has(.rich-text-lexical),
   .array-field__draggable-rows:has(.rich-text-lexical) {

@@ -136,6 +136,10 @@ export const Posts: CollectionConfig = {
           name: 'caption',
           type: 'text',
         },
+        {
+          name: 'takenOn',
+          type: 'date',
+        },
       ],
     },
     {
