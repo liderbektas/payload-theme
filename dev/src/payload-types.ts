@@ -186,6 +186,7 @@ export interface Post {
     | {
         image: number | Media;
         caption?: string | null;
+        takenOn?: string | null;
         id?: string | null;
       }[]
     | null;
@@ -669,6 +670,7 @@ export interface PostsSelect<T extends boolean = true> {
     | {
         image?: T;
         caption?: T;
+        takenOn?: T;
         id?: T;
       };
   layout?:
