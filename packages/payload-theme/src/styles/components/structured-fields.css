@@ -150,6 +150,15 @@
     background: color-mix(in srgb, var(--theme-elevation-500) 4%, transparent);
   }
 
+  /* The toggle fills the header, so the card clipped its focus ring: draw it
+   * inside, along the header's own corners. */
+  .collapsible__toggle {
+    border-radius: inherit;
+  }
+  .collapsible__toggle:focus-visible {
+    outline-offset: -2px;
+  }
+
   /* body joins through a hairline; the list bg shows through */
   .collapsible__content {
     background: transparent;
