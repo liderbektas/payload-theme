@@ -42,7 +42,17 @@
     border: 1px solid var(--theme-border-color);
     border-radius: var(--pt-radius-card);
     box-shadow: var(--pt-shadow-xs);
-    overflow: hidden; /* clips the flush-left thumbnail to the radius */
+  }
+  /* The flush-left thumbnail follows the card's inner radius itself. Clipping
+   * the card instead would cut off the copy button's tooltip. Up to 1024px
+   * the filename moves below the thumbnail, so only its top corner counts. */
+  .file-details .thumbnail {
+    border-start-start-radius: calc(var(--pt-radius-card) - 1px);
+  }
+  @media (min-width: 1025px) {
+    .file-details .thumbnail {
+      border-end-start-radius: calc(var(--pt-radius-card) - 1px);
+    }
   }
   html[data-theme='dark'] .file-details {
     background: var(--theme-elevation-50);

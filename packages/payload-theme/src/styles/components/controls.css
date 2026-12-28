@@ -263,6 +263,13 @@
     right: 16px;
     transform: translate3d(50%, 100%, 0);
   }
+  /* Near the top of the window it opens below the button, past the bottom of
+   * the row: don't clip while it shows. */
+  .collapsible:has(.relationship-add-new__tooltip.tooltip--show),
+  .blocks-field__rows:has(.relationship-add-new__tooltip.tooltip--show),
+  .array-field__draggable-rows:has(.relationship-add-new__tooltip.tooltip--show) {
+    overflow: visible;
+  }
 
   /* ---- array / blocks "add row" (Add Image, Add Layout, …): ONE standard
    * control — a full-width dashed "add card" bar that matches the row cards
