@@ -40,4 +40,23 @@ test.describe('Array and blocks field actions on a phone', () => {
       }
     }).toPass({ timeout: 5000 })
   })
+
+  test('the label of a blocks field lines up with its actions', async () => {
+    const header = page.locator('.blocks-field__header-wrap').first()
+    const middle = (selector: string) =>
+      header
+        .locator(selector)
+        .first()
+        .evaluate((el) => {
+          const range = document.createRange()
+          range.selectNodeContents(el)
+          const { height, top } = range.getBoundingClientRect()
+          return top + height / 2
+        })
+    await expect(async () => {
+      const label = await middle('.field-label')
+      const action = await middle('button.blocks-field__header-action')
+      expect(Math.abs(label - action)).toBeLessThan(1)
+    }).toPass({ timeout: 5000 })
+  })
 })

@@ -328,7 +328,13 @@
   .array-field__header-wrap,
   .blocks-field__header-wrap {
     flex-wrap: wrap;
+    align-items: center;
     row-gap: 4px;
+  }
+  /* the heading's larger line would push its small label off center */
+  .array-field__title,
+  .blocks-field__heading-with-error h3 {
+    display: flex;
   }
   .array-field__header-actions,
   .blocks-field__header-actions {
