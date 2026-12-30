@@ -119,6 +119,17 @@
     box-shadow: var(--pt-shadow-xs);
   }
 
+  /* disabled (Empty Trash without anything in the trash): like a disabled
+   * outline button, repeated here to beat the rule above */
+  .list-header__title-actions
+    .btn--style-pill.btn--disabled:not(.list-create-new-doc__create-new-button) {
+    --color: var(--theme-elevation-400);
+    --btn-border: 1px solid var(--theme-elevation-100);
+    --hover-bg: var(--bg-color);
+    --hover-color: var(--color);
+    box-shadow: none;
+  }
+
   /* ---- edit views (collections, globals, account): same grammar ----
    * Title left, tabs as the right-side control, description below. The
    * header/content separator is the doc-controls bar's hairline. */
