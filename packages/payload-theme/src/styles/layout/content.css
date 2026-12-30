@@ -138,6 +138,10 @@
       margin: 16px var(--gutter-h, 16px) 0;
     }
   }
+  /* Next to a live preview Payload stacks them at any width */
+  .template-default__wrap > .collection-edit--is-live-previewing .document-fields__sidebar-fields {
+    margin: 16px var(--gutter-h, 16px) 0;
+  }
   html[data-theme='dark']
     .template-default__wrap
     > .collection-edit

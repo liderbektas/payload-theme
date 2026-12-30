@@ -156,5 +156,26 @@
       flex-basis: calc(var(--field-width) - 20px);
       margin-inline: 10px;
     }
+
+    /* Live preview takes 60% of the window, so the form is narrow however
+     * wide the window is: one column, like on small screens */
+    .template-default__wrap
+      > .collection-edit--is-live-previewing
+      :is(
+        .document-fields__fields.render-fields,
+        .document-fields__fields .render-fields:not(.row__fields)
+      ) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    /* no field next to a toggle to line up with */
+    .template-default__wrap
+      > .collection-edit--is-live-previewing
+      :is(
+        .document-fields__fields.render-fields,
+        .document-fields__fields .render-fields:not(.row__fields)
+      )
+      > .field-type.checkbox {
+      padding-top: 0;
+    }
   }
 }
