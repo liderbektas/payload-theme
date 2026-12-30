@@ -34,4 +34,23 @@
   .btn--style-subtle {
     --hover-bg: color-mix(in srgb, var(--theme-elevation-500) 8%, transparent);
   }
+
+  /* disabled buttons: the accent binding also beats Payload's own disabled
+   * colours (they sit in an earlier layer), so mute them here, without a
+   * shadow or a hover state */
+  .btn--style-primary.btn--disabled {
+    --bg-color: var(--theme-elevation-100);
+    --color: var(--theme-elevation-500);
+    --hover-bg: var(--bg-color);
+    --hover-color: var(--color);
+    box-shadow: none;
+  }
+  .btn--style-secondary.btn--disabled {
+    --color: var(--theme-elevation-400);
+    --btn-border: 1px solid var(--theme-elevation-100);
+    --hover-bg: transparent;
+    --hover-color: var(--color);
+    --hover-btn-border: var(--btn-border);
+    box-shadow: none;
+  }
 }
