@@ -271,6 +271,7 @@
   background: var(--theme-elevation-0);
   color: var(--theme-text);
   font-family: var(--font-body);
+  font-weight: 400; /* Payload's 100 is hard to read at this size */
 }
 .react-datepicker__header {
   background: transparent;
