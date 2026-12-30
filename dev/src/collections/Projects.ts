@@ -9,6 +9,8 @@ export const Projects: CollectionConfig = {
       'Client projects — a field-type showcase: tabs, radio, number, email, date, code, JSON, multi-select and relationships in one edit view.',
     group: 'Workspace',
   },
+  // The trash: its Empty Trash button, and documents that open read-only.
+  trash: true,
   access: {
     read: () => true,
   },

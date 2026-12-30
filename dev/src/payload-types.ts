@@ -460,6 +460,7 @@ export interface Project {
   launched?: boolean | null;
   updatedAt: string;
   createdAt: string;
+  deletedAt?: string | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -812,6 +813,7 @@ export interface ProjectsSelect<T extends boolean = true> {
   launched?: T;
   updatedAt?: T;
   createdAt?: T;
+  deletedAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

@@ -23,12 +23,14 @@ const expectColors = async (
 }
 
 /**
- * On a published post without changes Save Draft (secondary) and Publish
- * (primary) are disabled, and should look it until something changes.
+ * Disabled buttons look disabled, also on hover: Save Draft (secondary) and
+ * Publish (primary) of a post without changes, and the pills of an empty trash
+ * and of a trashed, so read-only, project.
  */
 test.describe('Disabled buttons', () => {
   let page: Page
   let postID: number
+  let projectID: number
 
   test.beforeAll(async ({ browser }) => {
     await seedTestUser()
@@ -38,6 +40,11 @@ test.describe('Disabled buttons', () => {
       data: { title: 'Disabled buttons', status: 'published', _status: 'published' },
     })
     postID = post.id
+    const project = await payload.create({
+      collection: 'projects',
+      data: { name: 'Disabled buttons', client: 'Client', stage: 'discovery' },
+    })
+    projectID = project.id
     const context = await browser.newContext({ viewport: { height: 1000, width: 1600 } })
     page = await context.newPage()
     await login({ page, user: testUser })
@@ -46,10 +53,11 @@ test.describe('Disabled buttons', () => {
   test.afterAll(async () => {
     const payload = await getPayload({ config })
     await payload.delete({ collection: 'posts', id: postID })
+    await payload.delete({ collection: 'projects', id: projectID, trash: true })
     await cleanupTestUser()
   })
 
-  test('are muted, also on hover, until the document changes', async () => {
+  test('Save Draft and Publish are muted until the document changes', async () => {
     await page.goto(`http://localhost:3000/admin/collections/posts/${postID}`)
     // so a hover color would show right away
     await page.addStyleTag({ content: '* { transition: none !important }' })
@@ -83,5 +91,42 @@ test.describe('Disabled buttons', () => {
       'background-color': '--pt-accent',
       color: '--pt-accent-contrast',
     })
+  })
+
+  test('Empty Trash is muted while the trash is empty', async () => {
+    await page.goto('http://localhost:3000/admin/collections/projects/trash')
+    await page.addStyleTag({ content: '* { transition: none !important }' })
+    const emptyTrash = page.locator('#empty-trash-button')
+    const colors = {
+      'background-color': '--theme-elevation-0',
+      'border-top-color': '--theme-elevation-100',
+      color: '--theme-elevation-400',
+    }
+    await expect(emptyTrash).toBeDisabled()
+    await expectColors(emptyTrash, colors)
+    await emptyTrash.hover({ force: true })
+    await expectColors(emptyTrash, colors)
+  })
+
+  test('the buttons of a read-only upload field are muted', async () => {
+    const payload = await getPayload({ config })
+    await payload.update({
+      collection: 'projects',
+      id: projectID,
+      data: { deletedAt: new Date().toISOString() },
+    })
+    await page.goto(`http://localhost:3000/admin/collections/projects/trash/${projectID}`)
+    await page.addStyleTag({ content: '* { transition: none !important }' })
+    const colors = {
+      'background-color': '--theme-elevation-100',
+      color: '--theme-elevation-500',
+    }
+    for (const name of ['createNewToggler', 'listToggler']) {
+      const button = page.locator(`#field-cover .upload__${name}`)
+      await expect(button).toBeDisabled()
+      await expectColors(button, colors)
+      await button.hover({ force: true })
+      await expectColors(button, colors)
+    }
   })
 })
