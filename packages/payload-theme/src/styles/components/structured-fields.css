@@ -156,6 +156,11 @@
     border-top: 1px solid var(--theme-elevation-100);
     padding: 20px 18px;
   }
+  @media (max-width: 768px) {
+    .collapsible__content {
+      padding-inline: 14px;
+    }
+  }
   html[data-theme='dark'] .blocks-field__rows .collapsible__content,
   html[data-theme='dark'] .array-field__draggable-rows .collapsible__content {
     border-top-color: color-mix(in srgb, var(--theme-elevation-100) 55%, var(--theme-elevation-150));
