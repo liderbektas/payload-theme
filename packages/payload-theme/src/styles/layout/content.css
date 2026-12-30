@@ -145,6 +145,15 @@
     background: var(--theme-elevation-50);
   }
 
+  /* phones: less padding, so more of the width is left for the fields */
+  @media (max-width: 768px) {
+    .template-default__wrap > .collection-edit .document-fields__fields,
+    .template-default__wrap > .collection-edit .group-field--top-level,
+    .template-default__wrap > .collection-edit .document-fields__sidebar-fields {
+      padding-inline: 16px;
+    }
+  }
+
   /* ---- 3) doc-controls: floating command bar ----
    * Payload already makes this bar sticky; it now docks right under the
    * sticky app header — a translucent surface with backdrop blur and a
